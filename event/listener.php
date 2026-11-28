@@ -243,6 +243,22 @@ class listener implements EventSubscriberInterface
 		return implode(' · ', $parts);
 	}
 
+	/**
+	 * How many medals in total, so the word beside them can be put in the
+	 * right number.
+	 */
+	protected function medal_sum_of($user_id)
+	{
+		if ($this->medal_counts === null)
+		{
+			$this->medal_counts = $this->scores->medal_counts();
+		}
+
+		$m = isset($this->medal_counts[(int) $user_id]) ? $this->medal_counts[(int) $user_id] : null;
+
+		return $m ? (int) array_sum($m) : 0;
+	}
+
 	protected function records_of($user_id)
 	{
 		if ($this->record_counts === null)
@@ -269,7 +285,11 @@ class listener implements EventSubscriberInterface
 		}
 
 		$post_row = $event['post_row'];
-		$post_row['AW_RECORDS'] = $this->language->lang('AW_ARCADE_RECORDS', $count);
+		// The number and the wording are kept apart: the badge shows the cup
+		// only for records, so a member with nothing but a second place no
+		// longer stands there behind a golden cup.
+		$post_row['AW_RECORDS'] = (int) $count;
+		$post_row['AW_RECORDS_TEXT'] = $this->language->lang('AW_ARCADE_RECORDS', $count);
 		$post_row['AW_MEDALS'] = $this->medals_of($event['poster_id']);
 		$post_row['U_AW_RECORDS'] = $this->helper->route('arcadewelten_arcade_user', ['user_id' => (int) $event['poster_id']]);
 		$event['post_row'] = $post_row;
@@ -286,6 +306,7 @@ class listener implements EventSubscriberInterface
 
 		$this->template->assign_vars([
 			'AW_PROFILE_MEDALS'		=> $this->medals_of($user_id),
+			'AW_PROFILE_MEDAL_SUM'	=> $this->medal_sum_of($user_id),
 			'AW_PROFILE_RECORDS'	=> $this->records_of($user_id),
 			'U_AW_PROFILE_RECORDS'	=> $this->helper->route('arcadewelten_arcade_user', ['user_id' => $user_id]),
 		]);

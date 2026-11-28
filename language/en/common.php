@@ -151,6 +151,7 @@ $lang = array_merge($lang, [
 		1 => '%d record',
 		2 => '%d records',
 	],
+	'AW_ARCADE_PLACE'			=> 'place',
 	'AW_ARCADE_RECORDS_LABEL'	=> 'Arcade records',
 	'AW_ARCADE_RECORDS_TITLE'	=> 'Records',
 	'AW_ARCADE_RECORDS_OF'		=> 'Records of %s',
@@ -315,6 +316,10 @@ $lang = array_merge($lang, [
 	'AW_ARCADE_FAV_REMOVE'		=> 'Remove favourite',
 	'AW_ARCADE_FAV_TOGGLE'		=> 'Mark or unmark %s as favourite',
 	'AW_ARCADE_FAV_MAX'			=> 'You can have at most %d favourites. Remove another one first.',
+	'AW_ARCADE_MEDALS_WORD'		=> [
+		1 => 'medal',
+		2 => 'medals',
+	],
 	'AW_ARCADE_MEDAL_1'			=> [
 		1 => '%d first place',
 		2 => '%d first places',

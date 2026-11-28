@@ -289,13 +289,14 @@ class main
 
 		if (!$is_guest && !$cat_id && $search === '' && !$start)
 		{
-			$medals = ['AW_ARCADE_GOLD', 'AW_ARCADE_SILVER', 'AW_ARCADE_BRONZE'];
-
 			foreach ($this->scores->hall_of_fame(3) as $i => $hof)
 			{
+				// The step says "2. place", not "silver": a medal here is a
+				// member's own second place in a game, and the two meanings
+				// standing next to each other read as the same thing.
 				$this->template->assign_block_vars('hall', [
 					'PLACE'		=> $i + 1,
-					'MEDAL'		=> $this->language->lang($medals[$i]),
+					'PLACE_WORD'	=> $this->language->lang('AW_ARCADE_PLACE'),
 					'AVATAR'	=> $hof['avatar_row'] ? phpbb_get_user_avatar($hof['avatar_row'], 'USER_AVATAR', false, false) : '',
 					'USER'		=> get_username_string('full', $hof['user_id'], $hof['username'], $hof['user_colour']),
 					'RECORDS'	=> $hof['records'],

@@ -151,6 +151,7 @@ $lang = array_merge($lang, [
 		1 => '%d Rekord',
 		2 => '%d Rekorde',
 	],
+	'AW_ARCADE_PLACE'			=> 'Platz',
 	'AW_ARCADE_RECORDS_LABEL'	=> 'Spielhallen-Rekorde',
 	'AW_ARCADE_RECORDS_TITLE'	=> 'Rekorde',
 	'AW_ARCADE_RECORDS_OF'		=> 'Rekorde von %s',
@@ -315,6 +316,10 @@ $lang = array_merge($lang, [
 	'AW_ARCADE_FAV_REMOVE'		=> 'Favorit entfernen',
 	'AW_ARCADE_FAV_TOGGLE'		=> '%s als Favorit markieren oder entfernen',
 	'AW_ARCADE_FAV_MAX'			=> 'Du kannst höchstens %d Favoriten haben. Entferne zuerst einen anderen.',
+	'AW_ARCADE_MEDALS_WORD'		=> [
+		1 => 'Medaille',
+		2 => 'Medaillen',
+	],
 	'AW_ARCADE_MEDAL_1'			=> [
 		1 => '%d erster Platz',
 		2 => '%d erste Plätze',
