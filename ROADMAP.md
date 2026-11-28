@@ -34,6 +34,8 @@ Suggestions are welcome – the list grows with the community.
 - 0.37 – SMF installation files in an uploaded archive
 - 0.38 – a game file given with its path (JV arcade)
 - 0.39 – hand a game out as a ZIP, and a page on how one is packed
+- 0.40 – a help page for the arcade inside phpBB's help, and a count of how often a game was handed out
+- 0.40.1 – a score a game sends to the board's index.php is taken wherever it lands, so boards with readable addresses keep their results
 
 ## Next
 
