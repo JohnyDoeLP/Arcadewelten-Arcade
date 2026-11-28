@@ -88,8 +88,15 @@ class listener implements EventSubscriberInterface
 			// Activity Mod games: root file newscore.php starts phpBB, we take over here.
 			$response = $this->legacy->handle(true);
 		}
-		else if ($script === 'index.php' && $this->legacy->is_legacy_request())
+		else if ($this->legacy->is_legacy_request())
 		{
+			// Which file the call lands in does not matter. A game builds the
+			// address from the page it runs on, so on a board with readable
+			// addresses it can end up at app.php instead of index.php, and
+			// with a path in front that is a route rather than a folder. The
+			// request is ours either way: no page of the board carries these
+			// parameters, and this runs before the routing that would answer
+			// such an address with "page not found".
 			$response = $this->legacy->handle();
 		}
 		else if ($script === 'arcade.php')

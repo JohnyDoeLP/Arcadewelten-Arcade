@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Fix: on a board with readable addresses, an old game lost its score.** A game of that kind sends its score by sending the browser to `index.php?act=Arcade&do=newscore`, and it builds that address from the page it is playing on – so on a board whose addresses hide `app.php` the call arrives at `app.php` with the arcade's own address in front of it, and phpBB answered "the requested page could not be found" before the arcade ever saw the score. The call is now taken wherever it lands: the parameters belong to no page of the board, and it is caught before the routing that turned it away
+
 ## 0.40.0-beta (2026-11-28)
 
 - **A count of how often a game has been handed out**, shown with the game in the ACP list. A number per game and nothing else: who downloaded what is not written down anywhere, here or elsewhere
