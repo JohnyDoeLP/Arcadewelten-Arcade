@@ -123,7 +123,7 @@ $lang = array_merge($lang, [
 	'AW_ARCADE_HELP_DOWNLOAD_HOW_DOWNLOAD_QUESTION'=> 'Can I download games?',
 	'AW_ARCADE_HELP_DOWNLOAD_HOW_DOWNLOAD_ANSWER'=> 'For some games, yes – then a “Download” button sits under the game. You get it as a ZIP, in the shape an arcade can read back in. Which games those are is for this board to decide.',
 	'AW_ARCADE_HELP_DOWNLOAD_OWN_GAME_QUESTION'	=> 'I made a game myself – can I contribute it?',
-	'AW_ARCADE_HELP_DOWNLOAD_OWN_GAME_ANSWER'	=> 'Gladly, just ask on the board. How a game has to be packed so the arcade takes it is written down in the project under the name PACKAGING.',
+	'AW_ARCADE_HELP_DOWNLOAD_OWN_GAME_ANSWER'	=> 'Gladly – ask this board’s team. Only somebody with access to the arcade’s administration can put a game in; the extension comes with a guide for that, and your administrator knows where to find it.',
 
 	// Privacy
 	'AW_ARCADE_HELP_BLOCK_PRIVACY'				=> 'What is kept about you',

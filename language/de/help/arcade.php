@@ -123,7 +123,7 @@ $lang = array_merge($lang, [
 	'AW_ARCADE_HELP_DOWNLOAD_HOW_DOWNLOAD_QUESTION'=> 'Kann ich Spiele herunterladen?',
 	'AW_ARCADE_HELP_DOWNLOAD_HOW_DOWNLOAD_ANSWER'=> 'Bei manchen Spielen ja – dann steht unter dem Spielfenster ein Knopf „Herunterladen“. Du bekommst das Spiel als ZIP, so wie es eine Spielhalle wieder einlesen kann. Welche Spiele das sind, entscheidet dieses Forum.',
 	'AW_ARCADE_HELP_DOWNLOAD_OWN_GAME_QUESTION'	=> 'Ich habe selbst ein Spiel gebaut – kann ich es beisteuern?',
-	'AW_ARCADE_HELP_DOWNLOAD_OWN_GAME_ANSWER'	=> 'Gern, frag einfach im Forum nach. Wie ein Spiel gepackt sein muss, damit die Spielhalle es annimmt, steht in der Anleitung des Projekts unter dem Namen PACKAGING.',
+	'AW_ARCADE_HELP_DOWNLOAD_OWN_GAME_ANSWER'	=> 'Gern – frag am besten das Team dieses Forums. Einbauen kann ein Spiel nur, wer Zugriff auf die Verwaltung der Spielhalle hat; eine Anleitung dafür liegt der Erweiterung bei, und dein Administrator weiß, wo er sie findet.',
 
 	// Datenschutz
 	'AW_ARCADE_HELP_BLOCK_PRIVACY'				=> 'Was gespeichert wird',
