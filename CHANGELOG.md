@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Records, medals and the steps of the hall of fame are told apart.** Three different things wore the same cup and the same words: a record is a first place in a game, a medal is the member's own first, second or third place, and the steps rank members by how many records they hold. A member holding one second place stood in posts behind a golden cup showing 1 – which reads as one record – while the profile said no records and the records page said the member holds none. Posts now show the cup only for records and put the medals beside it with their own symbol, the profile writes the word medal after them instead of a bare number in brackets, and a step of the hall of fame says "2. place" where it said "silver"
+
 ## 0.40.1-beta (2026-11-28)
 
 - **Fix: on a board with readable addresses, an old game lost its score.** A game of that kind sends its score by sending the browser to `index.php?act=Arcade&do=newscore`, and it builds that address from the page it is playing on – so on a board whose addresses hide `app.php` the call arrives at `app.php` with the arcade's own address in front of it, and phpBB answered "the requested page could not be found" before the arcade ever saw the score. The call is now taken wherever it lands: the parameters belong to no page of the board, and it is caught before the routing that turned it away
