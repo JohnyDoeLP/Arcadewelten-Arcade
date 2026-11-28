@@ -1,8 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.40.1-beta (2026-11-28)
 
 - **Fix: on a board with readable addresses, an old game lost its score.** A game of that kind sends its score by sending the browser to `index.php?act=Arcade&do=newscore`, and it builds that address from the page it is playing on – so on a board whose addresses hide `app.php` the call arrives at `app.php` with the arcade's own address in front of it, and phpBB answered "the requested page could not be found" before the arcade ever saw the score. The call is now taken wherever it lands: the parameters belong to no page of the board, and it is caught before the routing that turned it away
+- The help page answer about contributing a game pointed at the packing guide of the project. A member on another board cannot act on that: the guide is for whoever administers the arcade, and the place to ask is the team of the board they are reading on. Reworded in German and English
 
 ## 0.40.0-beta (2026-11-28)
 
