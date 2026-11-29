@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The days left in a season stood at the far right of the line, a screen's width away from the dates they belong to – and that number is the part meant to catch the eye. It now follows the dates directly, in a small rounded badge, and turns red in the last three days and once the date has passed
+
 ## 0.41.0-beta (2026-11-29)
 
 - **Strict mode for games.** A new setting, off to begin with: with it on, the browser may load a game's files only from this server, so advertising, counting services and other calls a game makes while it runs are refused as well. The check the arcade already does before a game is installed reads files and cannot know what a running game asks for; this closes that from the other side. The arcade writes the rule as an .htaccess into the game folders and removes it when the mode is turned off; an .htaccess of the board's own is left alone. It needs Apache with mod_headers, and on nginx the ACP shows the line to put into the server configuration. Inline code stays allowed, because a game is one bundle with its script in the page and a policy without it would switch nearly every game off rather than make it safer

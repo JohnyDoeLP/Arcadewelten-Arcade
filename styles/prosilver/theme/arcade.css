@@ -58,7 +58,8 @@
 .aw-season .inner { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
 .aw-season-label { font-weight: bold; }
 .aw-season-since, .aw-season-end { color: var(--aw-dim); font-size: .95em; }
-.aw-season-left { margin-left: auto; }
+.aw-season-left { padding: 1px 8px; border-radius: 10px; background: var(--aw-tile-bg-strong); }
+.aw-season-soon { color: var(--aw-lost); }
 
 .aw-hall h3 { margin-top: 0; }
 .aw-hall-list { display: flex; flex-wrap: wrap; gap: 12px; }

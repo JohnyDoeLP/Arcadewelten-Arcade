@@ -304,6 +304,7 @@ class main
 				'AW_SEASON_END'			=> $end ? $this->user->format_date($end, 'd. M Y') : '',
 				'AW_SEASON_LEFT'		=> $left === null ? '' : $this->language->lang('AW_ARCADE_SEASON_LEFT', $left),
 				'AW_SEASON_OVER'		=> (bool) ($end && $end < time()),
+				'AW_SEASON_SOON'		=> (bool) ($left !== null && $left <= 3),
 			]);
 		}
 
