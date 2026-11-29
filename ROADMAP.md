@@ -40,6 +40,8 @@ Suggestions are welcome – the list grows with the community.
 ## Next
 
 1. **Strict mode for games**: an optional Content Security Policy on the play page lets the browser load game files only from the own server, so ads or trackers that a game would load later are blocked as well (games that really need an external file then need that file copied into the game folder)
+2. **A season on the arcade page**: the arcade runs seasons and hands the first three a certificate, but nothing on the page says that one is running or when it ends. A small panel with the season's name, its dates and the days left, so a player can see the clock before the last day has passed
+
 Then comes a round of cleaning up, testing and going through the documentation, and with it **1.0.0**: the end of the beta, and the moment to submit the arcade to the phpBB extension database.
 
 On the list for that round:
@@ -52,6 +54,7 @@ On the list for that round:
 Ideas for after 1.0.0, in no particular order:
 
 - **Arcade in the profile and in posts**: a line under the avatar in topics (“Records: 12”) and a tab in the member's profile, both leading to the statistics page
+- **Newest records**: a short list on the arcade page of the records most recently taken, with game, score and when. The member who lost a record is already told, but nobody else sees it happen
 - **Game of the week**: a game picked in the ACP that is shown on the arcade start page and in the block on the board index
 - **Badges** beyond the medals, for things like 100 rounds played or a record in every game of a category
 - **Comments on the game page** instead of only the link to the forum topic (the topic stays, so nothing is lost for the forum)
