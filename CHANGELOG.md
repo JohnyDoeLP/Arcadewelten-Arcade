@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.41.0-beta (2026-11-29)
 
+- **Strict mode for games.** A new setting, off to begin with: with it on, the browser may load a game's files only from this server, so advertising, counting services and other calls a game makes while it runs are refused as well. The check the arcade already does before a game is installed reads files and cannot know what a running game asks for; this closes that from the other side. The arcade writes the rule as an .htaccess into the game folders and removes it when the mode is turned off; an .htaccess of the board's own is left alone. It needs Apache with mod_headers, and on nginx the ACP shows the line to put into the server configuration. Inline code stays allowed, because a game is one bundle with its script in the page and a policy without it would switch nearly every game off rather than make it safer
+- **A season is shown on the arcade page.** Seasons run and the first three get a certificate, but nothing said that one was on or when it ends. A line now names the season, since when it has run and, if an end is set, how many days are left. The end is chosen in the ACP: none, the last day of the month, or a fixed date. Nothing closes a season on its own – that stays a button in the ACP
 - **Records, medals and the steps of the hall of fame are told apart.** Three different things wore the same cup and the same words: a record is a first place in a game, a medal is the member's own first, second or third place, and the steps rank members by how many records they hold. A member holding one second place stood in posts behind a golden cup showing 1 – which reads as one record – while the profile said no records and the records page said the member holds none. Posts now show the cup only for records and put the medals beside it with their own symbol, the profile writes the word medal after them instead of a bare number in brackets, and a step of the hall of fame says "2. place" where it said "silver"
 
 ## 0.40.1-beta (2026-11-28)

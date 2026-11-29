@@ -31,6 +31,28 @@
 <p>{{ lang('ACP_AW_ARCADE_SEASON_EMPTY') }}</p>
 {% endif %}
 
+<form id="aw_season_end" method="post" action="{{ U_AW_SEASON_ACTION }}">
+	<fieldset>
+		<legend>{{ lang('ACP_AW_ARCADE_SEASON_END') }}</legend>
+		<p>{{ lang('ACP_AW_ARCADE_SEASON_END_EXPLAIN') }}</p>
+		<dl>
+			<dt><label for="season_end_mode">{{ lang('ACP_AW_ARCADE_SEASON_END') }}{{ lang('COLON') }}</label></dt>
+			<dd><select id="season_end_mode" name="season_end_mode">
+				<option value="0"{% if AW_SEASON_END_MODE == 0 %} selected{% endif %}>{{ lang('ACP_AW_ARCADE_SEASON_END_NONE') }}</option>
+				<option value="1"{% if AW_SEASON_END_MODE == 1 %} selected{% endif %}>{{ lang('ACP_AW_ARCADE_SEASON_END_MONTH') }}</option>
+				<option value="2"{% if AW_SEASON_END_MODE == 2 %} selected{% endif %}>{{ lang('ACP_AW_ARCADE_SEASON_END_DATE') }}</option>
+			</select></dd>
+		</dl>
+		<dl>
+			<dt><label for="season_end_date">{{ lang('ACP_AW_ARCADE_SEASON_END_DATE') }}{{ lang('COLON') }}</label><br><span>{{ lang('ACP_AW_ARCADE_SEASON_END_DATE_EXPLAIN') }}</span></dt>
+			<dd><input type="date" id="season_end_date" name="season_end_date" value="{{ AW_SEASON_END_DATE }}"></dd>
+		</dl>
+		{% if AW_SEASON_END_SHOWN %}<p>{{ lang('ACP_AW_ARCADE_SEASON_END_SHOWN', AW_SEASON_END_SHOWN) }}</p>{% endif %}
+		<p class="submit-buttons"><input class="button1" type="submit" name="season_end_save" value="{{ lang('SUBMIT') }}"></p>
+		{{ S_FORM_TOKEN }}
+	</fieldset>
+</form>
+
 <form id="aw_season" method="post" action="{{ U_AW_SEASON_ACTION }}">
 	<fieldset>
 		<dl>
@@ -98,6 +120,15 @@
 			<dd>
 				<label><input type="radio" class="radio" name="aw_outlier_notice" value="1"{% if AW_OUTLIER_NOTICE %} checked{% endif %}> {{ lang('YES') }}</label>
 				<label><input type="radio" class="radio" name="aw_outlier_notice" value="0"{% if not AW_OUTLIER_NOTICE %} checked{% endif %}> {{ lang('NO') }}</label>
+			</dd>
+		</dl>
+		<dl>
+			<dt><label>{{ lang('ACP_AW_ARCADE_STRICT') }}{{ lang('COLON') }}</label><br><span>{{ lang('ACP_AW_ARCADE_STRICT_EXPLAIN') }}</span></dt>
+			<dd>
+				<label><input type="radio" class="radio" name="aw_strict" value="1"{% if AW_STRICT %} checked{% endif %}> {{ lang('YES') }}</label>
+				<label><input type="radio" class="radio" name="aw_strict" value="0"{% if not AW_STRICT %} checked{% endif %}> {{ lang('NO') }}</label>
+				{% if AW_STRICT_SERVER == 'nginx' %}<p class="error">{{ lang('ACP_AW_ARCADE_STRICT_NGINX') }}</p>
+				<pre style="white-space: pre-wrap;">add_header Content-Security-Policy "{{ AW_STRICT_POLICY }}";</pre>{% endif %}
 			</dd>
 		</dl>
 		<dl>

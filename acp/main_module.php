@@ -48,6 +48,9 @@ class main_module
 	protected $reports;
 	/** @var \arcadewelten\arcade\core\season */
 	protected $season;
+
+	/** @var \arcadewelten\arcade\core\strict */
+	protected $strict;
 	/** @var \arcadewelten\arcade\core\tourneys */
 	protected $tourneys;
 	/** @var \arcadewelten\arcade\core\tourney_jobs */
@@ -87,6 +90,7 @@ class main_module
 		$this->access = $phpbb_container->get('arcadewelten.arcade.access');
 		$this->points = $phpbb_container->get('arcadewelten.arcade.points');
 		$this->season = $phpbb_container->get('arcadewelten.arcade.season');
+		$this->strict = $phpbb_container->get('arcadewelten.arcade.strict');
 		$this->ratings = $phpbb_container->get('arcadewelten.arcade.ratings');
 		$this->recent = $phpbb_container->get('arcadewelten.arcade.recent');
 		$this->duels = $phpbb_container->get('arcadewelten.arcade.duels');
@@ -261,6 +265,23 @@ class main_module
 			$this->config->set('aw_arcade_outlier_factor', max(0, min(1000, $this->request->variable('aw_outlier_factor', 20))));
 			$this->config->set('aw_arcade_outlier_min', max(1, min(100, $this->request->variable('aw_outlier_min', 5))));
 			$this->config->set('aw_arcade_outlier_notice', $this->request->variable('aw_outlier_notice', 0) ? 1 : 0);
+			// Strict mode writes a rule into the game folders, so the files on
+			// disk follow the setting right here rather than at some later
+			// moment the administrator cannot see.
+			$strict_was = (int) $this->config['aw_arcade_strict'];
+			$strict_now = $this->request->variable('aw_strict', 0) ? 1 : 0;
+			$this->config->set('aw_arcade_strict', $strict_now);
+
+			if ($strict_now !== $strict_was)
+			{
+				$done = $this->strict->apply((bool) $strict_now);
+
+				if (!empty($done['failed']))
+				{
+					trigger_error($this->language->lang('ACP_AW_ARCADE_STRICT_FAILED', implode(', ', $done['failed'])) . adm_back_link($this->u_action), E_USER_WARNING);
+				}
+			}
+
 			$this->config->set('aw_arcade_games_per_page', max(5, min(200, $this->request->variable('aw_games_per_page', 30))));
 			$this->config->set('aw_arcade_scores_per_page', max(5, min(200, $this->request->variable('aw_scores_per_page', 25))));
 
@@ -327,6 +348,9 @@ class main_module
 			'AW_CERTS_THEME'		=> (string) $this->config['aw_arcade_certs_theme'],
 			'S_AW_CERTS_GD'			=> $this->certificate ? $this->certificate->available() : false,
 			'AW_POST_SEASON'		=> (bool) $this->config['aw_arcade_post_season'],
+			'AW_STRICT'				=> (bool) $this->config['aw_arcade_strict'],
+			'AW_STRICT_POLICY'		=> $this->strict->policy(),
+			'AW_STRICT_SERVER'		=> $this->strict->server(),
 			'AW_POST_BATCH'			=> (int) $this->config['aw_arcade_post_batch'],
 			'U_AW_FIND_BOT'			=> append_sid($this->phpbb_root_path_web() . 'memberlist.php', 'mode=searchuser&amp;form=aw_settings&amp;field=aw_bot&amp;select_single=true'),
 			'U_AW_PRIVACY'			=> generate_board_url() . '/ucp.php?mode=privacy#' . \arcadewelten\arcade\core\privacy::ANCHOR,
@@ -355,6 +379,38 @@ class main_module
 	protected function season_page()
 	{
 		$confirmed = confirm_box(true);
+
+		// Saved on its own, well away from the button that closes a season.
+		if ($this->request->is_set_post('season_end_save'))
+		{
+			if (!check_form_key('aw_season_end'))
+			{
+				trigger_error($this->language->lang('FORM_INVALID') . adm_back_link($this->u_action . '&amp;action=season'), E_USER_WARNING);
+			}
+
+			$mode = $this->request->variable('season_end_mode', 0);
+			$mode = in_array($mode, [\arcadewelten\arcade\core\season::END_NONE, \arcadewelten\arcade\core\season::END_MONTH, \arcadewelten\arcade\core\season::END_DATE], true) ? $mode : 0;
+			$date = trim($this->request->variable('season_end_date', ''));
+			$stamp = 0;
+
+			if ($mode === \arcadewelten\arcade\core\season::END_DATE)
+			{
+				// The whole day belongs to the season, so the end is its last second.
+				$stamp = preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $date, $m) ? (int) gmmktime(23, 59, 59, (int) $m[2], (int) $m[3], (int) $m[1]) : 0;
+
+				if (!$stamp)
+				{
+					trigger_error($this->language->lang('ACP_AW_ARCADE_SEASON_END_BAD') . adm_back_link($this->u_action . '&amp;action=season'), E_USER_WARNING);
+				}
+			}
+
+			$this->config->set('aw_arcade_season_end_mode', $mode);
+			$this->config->set('aw_arcade_season_end', $stamp);
+
+			trigger_error($this->language->lang('ACP_AW_ARCADE_SEASON_END_SAVED') . adm_back_link($this->u_action . '&amp;action=season'));
+		}
+
+		add_form_key('aw_season_end');
 
 		if ($this->request->is_set_post('season_close') || $confirmed)
 		{
@@ -409,6 +465,9 @@ class main_module
 			'AW_SEASON_TOTAL'		=> $this->points->format($plan['total']),
 			'AW_POINTS_NAME'		=> $this->points->name(),
 			'AW_SEASON_START'		=> $this->user->format_date((int) $this->config['aw_arcade_season_start']),
+			'AW_SEASON_END_MODE'	=> (int) $this->config['aw_arcade_season_end_mode'],
+			'AW_SEASON_END_DATE'	=> (int) $this->config['aw_arcade_season_end'] ? gmdate('Y-m-d', (int) $this->config['aw_arcade_season_end']) : '',
+			'AW_SEASON_END_SHOWN'	=> $this->season->planned_end() ? $this->user->format_date($this->season->planned_end(), 'd. M Y') : '',
 			'U_AW_SEASON_ACTION'	=> $this->u_action . '&amp;action=season',
 			'U_BACK'				=> $this->u_action,
 		]);

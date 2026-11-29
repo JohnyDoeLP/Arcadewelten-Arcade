@@ -166,6 +166,13 @@ services:
             - '%arcadewelten.arcade.tables.cats%'
             - '%arcadewelten.arcade.tables.cat_groups%'
 
+    arcadewelten.arcade.strict:
+        class: arcadewelten\arcade\core\strict
+        arguments:
+            - '@config'
+            - '@arcadewelten.arcade.games'
+            - '%core.root_path%'
+
     arcadewelten.arcade.packer:
         class: arcadewelten\arcade\core\packer
         arguments:
@@ -342,6 +349,7 @@ services:
             - '@arcadewelten.arcade.certs'
             - '@arcadewelten.arcade.certificate'
             - '@arcadewelten.arcade.packer'
+            - '@arcadewelten.arcade.season'
 
     arcadewelten.arcade.controller.help:
         class: arcadewelten\arcade\controller\help

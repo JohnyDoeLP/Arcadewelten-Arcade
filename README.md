@@ -31,6 +31,7 @@ Step-by-step installation: see `INSTALL.en.md`. Deutsche Anleitung: `README.de.m
 - Jackpot (with Ultimate Points, switchable): part of the play costs goes into a pot per game; whoever beats the all-time record wins it – adjustable globally, per category and per game
 - Cheat protection: minimum play time, maximum score and outlier detection with a review list in the ACP
 - Warning for games that load content from other servers (local check), with an optional note to players before they start
+- Strict mode (off by default): the browser may load a game's files only from the own server, so what a game tries to pull in while it runs stays out too
 - Tournaments: several games over a period, overall ranking by tournament points, countdown, optional prizes (Ultimate Points) and ArcadeBot topics at start and end
 - Certificates for the first three places at the end of a season and of a tournament: as an image under the result in the forum and on the statistics page to download, in three looks to choose from
 - Duels: members challenge each other with their record, with phpBB notifications; “New” badge for recently installed games

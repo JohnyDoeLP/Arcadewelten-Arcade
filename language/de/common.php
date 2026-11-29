@@ -79,6 +79,15 @@ $lang = array_merge($lang, [
 	'AW_ARCADE_CD_S'					=> ' Sek.',
 	'AW_ARCADE_ONLINE_TOURNEYS'			=> 'Betrachtet die Turniere der Spielhalle',
 	'AW_ARCADE_ALL_GAMES'		=> 'Alle Spiele',
+	'AW_ARCADE_SEASON'			=> 'Saison',
+	'AW_ARCADE_SEASON_ENDED'	=> 'Saison abgelaufen',
+	'AW_ARCADE_SEASON_LEFT'		=> [
+		0	=> 'Heute ist der letzte Tag',
+		1	=> 'Noch %d Tag',
+		2	=> 'Noch %d Tage',
+	],
+	'AW_ARCADE_SEASON_SINCE'	=> 'läuft seit %s',
+	'AW_ARCADE_SEASON_UNTIL'	=> 'bis %s',
 	'AW_ARCADE_SEARCH'			=> 'Spiel suchen …',
 	'AW_ARCADE_GAME_COUNT'		=> [
 		0 => 'Keine Spiele',

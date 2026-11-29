@@ -31,6 +31,7 @@ Schritt-für-Schritt-Anleitung: siehe `INSTALL.de.md`.
 - Jackpot (mit Ultimate Points, abschaltbar): ein Teil der Spielkosten wandert in einen Topf pro Spiel, wer den Allzeit-Rekord knackt, gewinnt ihn – einstellbar global, pro Kategorie und pro Spiel
 - Schutz vor Schummeln: Mindestspielzeit, Höchstpunktzahl und Ausreißer-Erkennung mit Prüfliste im ACP
 - Warnung vor Spielen, die Inhalte fremder Server laden (lokale Prüfung), mit optionalem Hinweis an die Spieler vor dem Start
+- Strenger Modus (abschaltbar): der Browser darf Spieldateien nur vom eigenen Server laden, damit auch das draußen bleibt, was ein Spiel erst beim Spielen nachladen will
 - Turniere: mehrere Spiele über einen Zeitraum, Gesamtwertung nach Turnierpunkten, Countdown, optionale Prämien (Ultimate Points) und Beiträge des ArcadeBots zu Start und Ende
 - Urkunden für die ersten drei Plätze am Ende einer Saison und eines Turniers: als Bild unter dem Ergebnis im Forum und auf der Statistikseite zum Herunterladen, in drei wählbaren Gestaltungen
 - Duelle: Mitglieder fordern sich mit ihrem Rekord heraus, mit phpBB-Benachrichtigungen; „Neu“-Schild für frisch installierte Spiele

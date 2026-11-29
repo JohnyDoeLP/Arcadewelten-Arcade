@@ -79,6 +79,15 @@ $lang = array_merge($lang, [
 	'AW_ARCADE_CD_S'					=> 's',
 	'AW_ARCADE_ONLINE_TOURNEYS'			=> 'Viewing the arcade tournaments',
 	'AW_ARCADE_ALL_GAMES'		=> 'All games',
+	'AW_ARCADE_SEASON'			=> 'Season',
+	'AW_ARCADE_SEASON_ENDED'	=> 'Season over',
+	'AW_ARCADE_SEASON_LEFT'		=> [
+		0	=> 'Last day',
+		1	=> '%d day left',
+		2	=> '%d days left',
+	],
+	'AW_ARCADE_SEASON_SINCE'	=> 'running since %s',
+	'AW_ARCADE_SEASON_UNTIL'	=> 'until %s',
 	'AW_ARCADE_SEARCH'			=> 'Search game …',
 	'AW_ARCADE_GAME_COUNT'		=> [
 		0 => 'No games',

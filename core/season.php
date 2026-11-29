@@ -40,6 +40,59 @@ class season
 		$this->user = $user;
 	}
 
+	/** No end set, the season runs until the administrator closes it */
+	const END_NONE = 0;
+
+	/** The last day of the month the season is in */
+	const END_MONTH = 1;
+
+	/** The date in aw_arcade_season_end */
+	const END_DATE = 2;
+
+	/**
+	 * When the running season is meant to end, as the last second of that day.
+	 *
+	 * Nothing closes a season on its own. This is the date the players are
+	 * shown, so the clock is visible while it still matters.
+	 *
+	 * @return int Timestamp, or 0 when no end is set
+	 */
+	public function planned_end()
+	{
+		switch ((int) $this->config['aw_arcade_season_end_mode'])
+		{
+			case self::END_MONTH:
+				// The month the season is in, not the month it started in: a
+				// season that has run longer than one month ends with the
+				// month the board is in now.
+				return (int) strtotime('last day of this month 23:59:59');
+
+			case self::END_DATE:
+				$end = (int) $this->config['aw_arcade_season_end'];
+
+				return $end > 0 ? $end : 0;
+		}
+
+		return 0;
+	}
+
+	/**
+	 * Whole days from now until the planned end, 0 on the last day.
+	 *
+	 * @return int|null Null when no end is set
+	 */
+	public function days_left()
+	{
+		$end = $this->planned_end();
+
+		if (!$end)
+		{
+			return null;
+		}
+
+		return (int) max(0, ceil(($end - time()) / 86400) - 1);
+	}
+
 	/**
 	 * Planned payouts.
 	 *
