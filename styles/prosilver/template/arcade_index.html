@@ -48,7 +48,7 @@
 		<span class="aw-season-label"><i class="icon fa-flag-checkered fa-fw" aria-hidden="true"></i> {{ lang('AW_ARCADE_SEASON') }}</span>
 		<span class="aw-season-since">{{ lang('AW_ARCADE_SEASON_SINCE', AW_SEASON_SINCE) }}</span>
 		{% if AW_SEASON_END %}<span class="aw-season-end">{{ lang('AW_ARCADE_SEASON_UNTIL', AW_SEASON_END) }}</span>{% endif %}
-		{% if AW_SEASON_OVER %}<strong class="aw-season-left aw-season-soon">{{ lang('AW_ARCADE_SEASON_ENDED') }}</strong>{% elseif AW_SEASON_LEFT %}<strong class="aw-season-left{% if AW_SEASON_SOON %} aw-season-soon{% endif %}">{{ AW_SEASON_LEFT }}</strong>{% endif %}
+		{% if AW_SEASON_OVER %}<strong class="aw-season-left aw-season-soon"><i class="icon fa-hourglass-end" aria-hidden="true"></i> {{ lang('AW_ARCADE_SEASON_ENDED') }}</strong>{% elseif AW_SEASON_LEFT %}<strong class="aw-season-left{% if AW_SEASON_SOON %} aw-season-soon{% endif %}">{% if AW_SEASON_SOON %}<i class="icon fa-hourglass-end" aria-hidden="true"></i> {% endif %}{{ AW_SEASON_LEFT }}</strong>{% endif %}
 	</div>
 </div>
 {% endif %}

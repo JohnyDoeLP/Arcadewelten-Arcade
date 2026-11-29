@@ -59,7 +59,10 @@
 .aw-season-label { font-weight: bold; }
 .aw-season-since, .aw-season-end { color: var(--aw-dim); font-size: .95em; }
 .aw-season-left { padding: 1px 8px; border-radius: 10px; background: var(--aw-tile-bg-strong); }
-.aw-season-soon { color: var(--aw-lost); }
+/* Knappe Restzeit: Farbe allein traegt das nicht - auf einem roetlichen
+   Style ginge sie unter, und wer Rot nicht unterscheidet, saehe nichts.
+   Deshalb zusaetzlich Rahmen, Fettung und ein Sanduhr-Zeichen. */
+.aw-season-soon { color: var(--aw-lost); border: 1px solid currentColor; font-weight: bold; }
 
 .aw-hall h3 { margin-top: 0; }
 .aw-hall-list { display: flex; flex-wrap: wrap; gap: 12px; }

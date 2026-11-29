@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- The days left in a season stood at the far right of the line, a screen's width away from the dates they belong to – and that number is the part meant to catch the eye. It now follows the dates directly, in a small rounded badge, and turns red in the last three days and once the date has passed
+- The days left in a season stood at the far right of the line, a screen's width away from the dates they belong to – and that number is the part meant to catch the eye. It now follows the dates directly, in a small rounded badge, and turns red in the last three days and once the date has passed. The colour is not the only sign: it also gets an outline, heavier type and an hourglass, so it still stands out on a style that is reddish anyway and for anyone who does not tell red from the text colour
 
 ## 0.41.0-beta (2026-11-29)
 
