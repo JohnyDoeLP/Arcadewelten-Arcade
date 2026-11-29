@@ -37,12 +37,14 @@ class strict
 
 	protected $config;
 	protected $games;
+	protected $request;
 	protected $root_path;
 
-	public function __construct(\phpbb\config\config $config, games $games, $root_path)
+	public function __construct(\phpbb\config\config $config, games $games, \phpbb\request\request_interface $request, $root_path)
 	{
 		$this->config = $config;
 		$this->games = $games;
+		$this->request = $request;
 		$this->root_path = $root_path;
 	}
 
@@ -160,7 +162,8 @@ class strict
 	 */
 	public function server()
 	{
-		$software = strtolower((string) (isset($_SERVER['SERVER_SOFTWARE']) ? $_SERVER['SERVER_SOFTWARE'] : ''));
+		// Through the request class: phpBB switches the superglobals off.
+		$software = strtolower($this->request->server('SERVER_SOFTWARE', ''));
 
 		if (strpos($software, 'apache') !== false)
 		{

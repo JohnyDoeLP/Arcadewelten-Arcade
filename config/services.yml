@@ -171,6 +171,7 @@ services:
         arguments:
             - '@config'
             - '@arcadewelten.arcade.games'
+            - '@request'
             - '%core.root_path%'
 
     arcadewelten.arcade.packer:
