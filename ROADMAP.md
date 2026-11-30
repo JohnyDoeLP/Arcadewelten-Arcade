@@ -45,6 +45,7 @@ Only the round before **1.0.0** is left: cleaning up, testing and going through 
 
 On that list:
 
+- Let the import see through a wrongly filled install file. A file that says `Arcadelib` or `UNKNOWN` is taken at its word today and the game is set aside, although the SWF itself says what it really is – the same look into the code that already recognises a v32 game. Dry Fire, Mario Pipe Panic, Wheel 2 Spin and Conquer Antarctica are IBPro games whose files had to be corrected by hand
 - Give the files a game loads itself a version marker too. The main file already carries one, so an updated game arrives at once, but what it pulls in – scripts, styles, images – can still come out of the browser's own store. Noticeable for anyone who uploads a new version of a game of their own
 - Build the queries that join several tables with `$db->sql_build_query()` instead of writing the JOIN into the SQL string. phpBB's developer documentation asks for it where more than one table is joined, so that the statement works on every database phpBB supports. About twenty queries across nine files; nothing is broken today, but a reviewer of the extension database will look for it
 
