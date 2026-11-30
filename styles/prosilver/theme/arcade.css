@@ -57,7 +57,7 @@
 /* Season: one line, so the clock is seen without taking the page over */
 .aw-season .inner { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
 .aw-season-label { font-weight: bold; }
-.aw-season-since, .aw-season-end { color: var(--aw-dim); font-size: .95em; }
+.aw-season-since, .aw-season-end { opacity: .65; font-size: .95em; }
 .aw-season-left { padding: 1px 8px; border-radius: 10px; background: var(--aw-tile-bg-strong); }
 /* Knappe Restzeit: Farbe allein traegt das nicht - auf einem roetlichen
    Style ginge sie unter, und wer Rot nicht unterscheidet, saehe nichts.
@@ -68,7 +68,7 @@
 .aw-latest h3 { margin-top: 0; }
 .aw-latest-list { list-style: none; margin: 0; padding: 0; }
 .aw-latest-list li { padding: 2px 0; }
-.aw-latest-date { color: var(--aw-dim); font-size: .9em; }
+.aw-latest-date { opacity: .65; font-size: .9em; }
 
 .aw-hall h3 { margin-top: 0; }
 .aw-hall-list { display: flex; flex-wrap: wrap; gap: 12px; }
