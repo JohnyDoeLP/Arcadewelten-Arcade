@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- A search engine fetching a game no longer raises the download count. The play counter has always left bots out; the download counter, added later, did not
+
 ## 0.42.0-beta (2026-11-30)
 
 - **Newest records on the arcade page.** Who has just taken a record, with the game, the score and when – the five most recent. The board index has carried this for a while; the arcade page itself, where people actually come to play, did not. Categories a member cannot see stay out, as everywhere else

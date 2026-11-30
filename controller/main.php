@@ -946,7 +946,12 @@ class main
 			throw new \phpbb\exception\http_exception(500, $e->getMessage());
 		}
 
-		$this->games->count_download((int) $game['game_id']);
+		// Same as with the play counter: a search engine may look, but what it
+		// fetches is not somebody taking a game home.
+		if (empty($this->user->data['is_bot']))
+		{
+			$this->games->count_download((int) $game['game_id']);
+		}
 
 		$response = new \Symfony\Component\HttpFoundation\BinaryFileResponse($file);
 		$response->headers->set('Content-Type', 'application/zip');
