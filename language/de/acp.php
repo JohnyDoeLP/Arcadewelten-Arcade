@@ -297,7 +297,7 @@ $lang = array_merge($lang, [
 	'ACP_AW_ARCADE_PLACE'				=> 'Platz',
 
 	'ACP_AW_ARCADE_STRICT'				=> 'Strenger Modus für Spiele',
-	'ACP_AW_ARCADE_STRICT_EXPLAIN'		=> 'Der Browser darf die Dateien eines Spiels dann nur noch von diesem Server laden. Damit bleibt auch das draußen, was ein fremdes Spiel erst beim Spielen nachladen will – Werbung oder Zähldienste zum Beispiel. Die Spielhalle legt dafür eine .htaccess in die Spielordner; wird der Modus wieder ausgeschaltet, verschwindet sie. Eine eigene .htaccess, die schon dort liegt, wird nicht angefasst. Vorsicht: ein Spiel, das eine Datei von außen wirklich braucht, läuft dann nicht mehr – diese Datei muss in den Spielordner kopiert werden.',
+	'ACP_AW_ARCADE_STRICT_EXPLAIN'		=> 'Der Browser darf die Dateien eines Spiels dann nur noch von diesem Server laden. Damit bleibt auch das draußen, was ein fremdes Spiel erst beim Spielen nachladen will – Werbung oder Zähldienste zum Beispiel. Die Spielhalle schreibt dafür einen eigenen Abschnitt in die .htaccess der Spielordner und nimmt ihn wieder heraus, wenn der Modus ausgeschaltet wird. Andere Zeilen in dieser Datei – der Schutz der Installationsdateien oder eigene Regeln – bleiben dabei unberührt. Vorsicht: ein Spiel, das eine Datei von außen wirklich braucht, läuft dann nicht mehr – diese Datei muss in den Spielordner kopiert werden.',
 	'ACP_AW_ARCADE_STRICT_FAILED'		=> 'Die Regel konnte nicht geschrieben oder entfernt werden: %s. Bitte die Schreibrechte des Ordners prüfen.',
 	'ACP_AW_ARCADE_STRICT_NGINX'		=> 'Dein Server meldet sich als nginx. Dort wird eine .htaccess nicht gelesen – der Modus bleibt wirkungslos, bis diese Zeile für die Spielordner in der Server-Konfiguration steht:',
 	'ACP_AW_ARCADE_SEASON'				=> 'Saison abschließen',

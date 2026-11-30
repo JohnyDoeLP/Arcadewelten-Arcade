@@ -297,7 +297,7 @@ $lang = array_merge($lang, [
 	'ACP_AW_ARCADE_PLACE'				=> 'Place',
 
 	'ACP_AW_ARCADE_STRICT'				=> 'Strict mode for games',
-	'ACP_AW_ARCADE_STRICT_EXPLAIN'		=> 'The browser may then load a game’s files only from this server. That keeps out what a foreign game tries to pull in while it runs – advertising or counting services, for instance. The arcade writes an .htaccess into the game folders for this, and removes it again when the mode is turned off. An .htaccess of your own that is already there is left alone. Careful: a game that really needs a file from somewhere else stops working – that file has to be copied into the game folder.',
+	'ACP_AW_ARCADE_STRICT_EXPLAIN'		=> 'The browser may then load a game’s files only from this server. That keeps out what a foreign game tries to pull in while it runs – advertising or counting services, for instance. The arcade writes a section of its own into the .htaccess of the game folders and takes it out again when the mode is turned off. Other lines in that file – the protection of the install files, or rules of your own – are left untouched. Careful: a game that really needs a file from somewhere else stops working – that file has to be copied into the game folder.',
 	'ACP_AW_ARCADE_STRICT_FAILED'		=> 'The rule could not be written or removed: %s. Please check whether the folder can be written to.',
 	'ACP_AW_ARCADE_STRICT_NGINX'		=> 'Your server reports itself as nginx, where an .htaccess is not read – the mode stays without effect until this line is in the server configuration for the game folders:',
 	'ACP_AW_ARCADE_SEASON'				=> 'Close season',

@@ -306,7 +306,7 @@ class main_module
 			'AW_GAMES_PATH'			=> $this->games->games_path(),
 			'AW_GAMES_PATH_OK'		=> is_dir($this->games->games_fs_path()),
 			'AW_GAMES_FS_PATH'		=> $this->expected_games_dir(),
-			'S_AW_HTACCESS'			=> is_file($this->games->games_fs_path() . '.htaccess'),
+			'S_AW_HTACCESS'			=> $this->strict->has_section($this->games->games_fs_path(), 'protect'),
 			'U_AW_PROTECT'			=> $this->u_action . '&amp;action=protect&amp;hash=' . generate_link_hash('aw_arcade_protect'),
 			'U_AW_UNPROTECT'		=> $this->u_action . '&amp;action=unprotect&amp;hash=' . generate_link_hash('aw_arcade_protect'),
 			'AW_GAMEDATA_OK'		=> is_dir($this->games->games_fs_path() . '../gamedata'),
@@ -1806,16 +1806,23 @@ class main_module
 			trigger_error($this->language->lang('FORM_INVALID') . adm_back_link($this->u_action), E_USER_WARNING);
 		}
 
-		$file = $this->games->games_fs_path() . '.htaccess';
+		$folder = $this->games->games_fs_path();
+		$file = $folder . '.htaccess';
 
+		// Only this section is written or taken out. Strict mode keeps its own
+		// in the same file, and lines from neither of us are left alone.
 		if (!$write)
 		{
-			@unlink($file);
+			if (!$this->strict->section($folder, 'protect', null))
+			{
+				trigger_error($this->language->lang('ACP_AW_ARCADE_PROTECT_FAILED', $file) . adm_back_link($this->u_action), E_USER_WARNING);
+			}
+
 			trigger_error($this->language->lang('ACP_AW_ARCADE_PROTECT_REMOVED') . adm_back_link($this->u_action));
 		}
 
-		$content = "# Arcadewelten Arcade\n"
-			. "# Install files of games are read by the arcade, they are never pages.\n"
+		$content = "# Written by the arcade: install files of games are read by it,\n"
+			. "# they are never pages.\n"
 			. "<FilesMatch \"\\.(php|php3|php4|php5|php7|php8|phtml|inc)$\">\n"
 			. "\t<IfModule mod_authz_core.c>\n"
 			. "\t\tRequire all denied\n"
@@ -1824,9 +1831,9 @@ class main_module
 			. "\t\tOrder allow,deny\n"
 			. "\t\tDeny from all\n"
 			. "\t</IfModule>\n"
-			. "</FilesMatch>\n";
+			. "</FilesMatch>";
 
-		if (@file_put_contents($file, $content) === false)
+		if (!$this->strict->section($folder, 'protect', $content))
 		{
 			trigger_error($this->language->lang('ACP_AW_ARCADE_PROTECT_FAILED', $file) . adm_back_link($this->u_action), E_USER_WARNING);
 		}

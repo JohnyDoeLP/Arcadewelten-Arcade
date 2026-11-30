@@ -89,27 +89,107 @@ class strict
 	 */
 	public function body()
 	{
-		return self::MARKER . " - strict mode\n"
-			. "# Written by the arcade. Turn strict mode off in the arcade's\n"
-			. "# settings and this file is removed again.\n"
+		return "# Written by the arcade: strict mode. Turn the mode off in the\n"
+			. "# arcade's settings and these lines go away again.\n"
 			. "<IfModule mod_headers.c>\n"
 			. "\tHeader set Content-Security-Policy \"" . $this->policy() . "\"\n"
 			. "</IfModule>\n";
 	}
 
 	/**
-	 * Write the rule into the game folders, or take it out again.
+	 * One .htaccess, several owners.
 	 *
-	 * A file that is not ours is never touched or overwritten: a board may
-	 * have its own rules in there.
+	 * The arcade writes two different things into the games folder: this
+	 * mode, and the rule that keeps a game's install file from being run as
+	 * a page. Each gets its own marked section, so switching one off never
+	 * takes the other with it - which is exactly what happened while both
+	 * simply wrote the whole file.
+	 *
+	 * Lines that belong to neither are somebody else's and stay untouched.
+	 *
+	 * @param string      $folder Folder the file lives in
+	 * @param string      $name   Section name, e.g. strict or protect
+	 * @param string|null $body   What goes in it, null removes the section
+	 * @return bool
+	 */
+	public function section($folder, $name, $body = null)
+	{
+		$file = rtrim($folder, '/') . '/' . self::FILE;
+		$content = is_file($file) ? (string) file_get_contents($file) : '';
+		$content = $this->adopt_legacy($content);
+
+		$open = '# >>> aw:' . $name;
+		$close = '# <<< aw:' . $name;
+
+		// Take the old section out, wherever it sits
+		$pattern = '/\n*' . preg_quote($open, '/') . '.*?' . preg_quote($close, '/') . '\n*/s';
+		$content = (string) preg_replace($pattern, "\n", $content);
+
+		if ($body !== null)
+		{
+			$content = rtrim($content) . "\n\n" . $open . "\n" . $body . "\n" . $close . "\n";
+		}
+
+		$content = ltrim($content, "\n");
+
+		// Nothing of ours and nothing of anybody else's: then no file either
+		if (trim($content) === '')
+		{
+			return !is_file($file) || @unlink($file);
+		}
+
+		return @file_put_contents($file, $content) !== false;
+	}
+
+	/**
+	 * Whether a section is in the file.
+	 */
+	public function has_section($folder, $name)
+	{
+		$file = rtrim($folder, '/') . '/' . self::FILE;
+
+		if (!is_file($file))
+		{
+			return false;
+		}
+
+		return strpos($this->adopt_legacy((string) file_get_contents($file)), '# >>> aw:' . $name) !== false;
+	}
+
+	/**
+	 * A file written before the sections existed keeps what it says.
+	 *
+	 * Boards that already protect their install files, or that had strict
+	 * mode on, would otherwise lose that the first time the other one is
+	 * touched. The content is recognised and wrapped, not rewritten.
+	 */
+	protected function adopt_legacy($content)
+	{
+		if ($content === '' || strpos($content, '# >>> aw:') !== false || strpos($content, self::MARKER) !== 0)
+		{
+			return $content;
+		}
+
+		$name = strpos($content, 'Content-Security-Policy') !== false ? 'strict' : (strpos($content, 'FilesMatch') !== false ? 'protect' : '');
+
+		if ($name === '')
+		{
+			return $content;
+		}
+
+		return '# >>> aw:' . $name . "\n" . rtrim($content) . "\n" . '# <<< aw:' . $name . "\n";
+	}
+
+	/**
+	 * Put the rule into the game folders, or take it out again.
 	 *
 	 * @param bool|null $on Null follows the setting
-	 * @return array ['written' => [...], 'removed' => [...], 'skipped' => [...], 'failed' => [...]]
+	 * @return array ['written' => [...], 'removed' => [...], 'failed' => [...]]
 	 */
 	public function apply($on = null)
 	{
 		$on = $on === null ? $this->enabled() : (bool) $on;
-		$result = ['written' => [], 'removed' => [], 'skipped' => [], 'failed' => []];
+		$result = ['written' => [], 'removed' => [], 'failed' => []];
 
 		foreach ($this->folders() as $folder)
 		{
@@ -118,37 +198,16 @@ class strict
 				continue;
 			}
 
+			$ok = $this->section($folder, 'strict', $on ? $this->body() : null);
 			$file = rtrim($folder, '/') . '/' . self::FILE;
-			$exists = is_file($file);
-			$ours = $exists && strpos((string) file_get_contents($file), self::MARKER) === 0;
 
-			if ($exists && !$ours)
+			if (!$ok)
 			{
-				$result['skipped'][] = $file;
-				continue;
+				$result['failed'][] = $file;
 			}
-
-			if ($on)
+			else
 			{
-				if (@file_put_contents($file, $this->body()) === false)
-				{
-					$result['failed'][] = $file;
-				}
-				else
-				{
-					$result['written'][] = $file;
-				}
-			}
-			else if ($ours)
-			{
-				if (@unlink($file))
-				{
-					$result['removed'][] = $file;
-				}
-				else
-				{
-					$result['failed'][] = $file;
-				}
+				$result[$on ? 'written' : 'removed'][] = $file;
 			}
 		}
 
