@@ -310,6 +310,19 @@ class main
 
 		if (!$is_guest && !$cat_id && $search === '' && !$start)
 		{
+			// Who has just taken a record. The member who lost one is told,
+			// but until now nobody else saw it happen.
+			foreach ($this->scores->latest_records(5, $this->access->hidden_cats()) as $rec)
+			{
+				$this->template->assign_block_vars('latest', [
+					'USER'		=> get_username_string('full', (int) $rec['user_id'], $rec['username'], $rec['user_colour']),
+					'GAME'		=> $rec['game_name'],
+					'SCORE'		=> $this->format_score($rec['score']),
+					'DATE'		=> $this->user->format_date((int) $rec['score_time']),
+					'U_SCORES'	=> $this->helper->route('arcadewelten_arcade_scores', ['game_id' => (int) $rec['game_id']]),
+				]);
+			}
+
 			foreach ($this->scores->hall_of_fame(3) as $i => $hof)
 			{
 				// The step says "2. place", not "silver": a medal here is a

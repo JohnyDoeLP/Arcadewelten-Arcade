@@ -53,6 +53,19 @@
 </div>
 {% endif %}
 
+{% if loops.latest|length %}
+<div class="panel aw-latest">
+	<div class="inner">
+		<h3>{{ lang('AW_ARCADE_LATEST_RECORDS') }}</h3>
+		<ul class="aw-latest-list">
+		{% for r in loops.latest %}
+			<li><i class="icon fa-trophy aw-gold" aria-hidden="true"></i> {{ r.USER }} <span class="aw-latest-game"><a href="{{ r.U_SCORES }}">{{ r.GAME }}</a></span> <strong>{{ r.SCORE }}</strong> <span class="aw-latest-date">{{ r.DATE }}</span></li>
+		{% endfor %}
+		</ul>
+	</div>
+</div>
+{% endif %}
+
 {% if loops.hall|length %}
 <div class="panel aw-hall">
 	<div class="inner">

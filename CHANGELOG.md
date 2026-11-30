@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.42.0-beta (2026-11-30)
 
+- **Newest records on the arcade page.** Who has just taken a record, with the game, the score and when – the five most recent. The board index has carried this for a while; the arcade page itself, where people actually come to play, did not. Categories a member cannot see stay out, as everywhere else
 - **Fix: turning strict mode off took the protection of the install files with it.** Both write into the same .htaccess in the games folder, and both began it with the same line, so each took the other's file for its own: switching strict mode on overwrote the protection, switching it off deleted the file. The page meanwhile still reported the games folder as protected, because it only looked whether a file was there at all. Each now keeps its own marked section in that file, and lines belonging to neither are left alone. A file written before this change is recognised for what it holds and kept. **Boards that had strict mode on: check the protection of the install files in the settings and set it again if it says it is off.**
 - The days left in a season stood at the far right of the line, a screen's width away from the dates they belong to – and that number is the part meant to catch the eye. It now follows the dates directly, in a small rounded badge, and turns red in the last three days and once the date has passed. The colour is not the only sign: it also gets an outline, heavier type and an hourglass, so it still stands out on a style that is reddish anyway and for anyone who does not tell red from the text colour
 
