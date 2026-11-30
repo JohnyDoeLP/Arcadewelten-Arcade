@@ -36,15 +36,14 @@ Suggestions are welcome – the list grows with the community.
 - 0.39 – hand a game out as a ZIP, and a page on how one is packed
 - 0.40 – a help page for the arcade inside phpBB's help, and a count of how often a game was handed out
 - 0.40.1 – a score a game sends to the board's index.php is taken wherever it lands, so boards with readable addresses keep their results
+- 0.41 – strict mode, so the browser loads a game's files only from the own server, and the running season shown on the arcade page
+- 0.42 – the records most recently taken, shown on the arcade page; switching strict mode off no longer takes the protection of the install files with it
 
 ## Next
 
-1. **Strict mode for games**: an optional Content Security Policy on the play page lets the browser load game files only from the own server, so ads or trackers that a game would load later are blocked as well (games that really need an external file then need that file copied into the game folder)
-2. **A season on the arcade page**: the arcade runs seasons and hands the first three a certificate, but nothing on the page says that one is running or when it ends. A small panel with the season's name, its dates and the days left, so a player can see the clock before the last day has passed
+Only the round before **1.0.0** is left: cleaning up, testing and going through the documentation. With it comes the end of the beta, and the moment to submit the arcade to the phpBB extension database.
 
-Then comes a round of cleaning up, testing and going through the documentation, and with it **1.0.0**: the end of the beta, and the moment to submit the arcade to the phpBB extension database.
-
-On the list for that round:
+On that list:
 
 - Give the files a game loads itself a version marker too. The main file already carries one, so an updated game arrives at once, but what it pulls in – scripts, styles, images – can still come out of the browser's own store. Noticeable for anyone who uploads a new version of a game of their own
 - Build the queries that join several tables with `$db->sql_build_query()` instead of writing the JOIN into the SQL string. phpBB's developer documentation asks for it where more than one table is joined, so that the statement works on every database phpBB supports. About twenty queries across nine files; nothing is broken today, but a reviewer of the extension database will look for it
@@ -53,8 +52,7 @@ On the list for that round:
 
 Ideas for after 1.0.0, in no particular order:
 
-- **Arcade in the profile and in posts**: a line under the avatar in topics (“Records: 12”) and a tab in the member's profile, both leading to the statistics page
-- **Newest records**: a short list on the arcade page of the records most recently taken, with game, score and when. The member who lost a record is already told, but nobody else sees it happen
+- **A tab in the member's profile** leading to the statistics page. The line under the avatar in topics is already there
 - **Game of the week**: a game picked in the ACP that is shown on the arcade start page and in the block on the board index
 - **Badges** beyond the medals, for things like 100 rounds played or a record in every game of a category
 - **Comments on the game page** instead of only the link to the forum topic (the topic stays, so nothing is lost for the forum)
