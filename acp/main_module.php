@@ -197,7 +197,7 @@ class main_module
 
 		if ($this->request->is_set_post('clear_certs'))
 		{
-			if (!check_form_key('aw_arcade_settings'))
+			if (!check_form_key('aw_arcade_acp'))
 			{
 				trigger_error($this->language->lang('FORM_INVALID') . adm_back_link($this->u_action), E_USER_WARNING);
 			}
@@ -1690,6 +1690,11 @@ class main_module
 	 */
 	protected function clear_cert_cache()
 	{
+		// The number rides along in the address of every certificate, so a
+		// browser that was handed an old picture asks for a new one instead
+		// of showing what it kept.
+		$this->config->increment('aw_arcade_certs_rev', 1);
+
 		$dir = $this->root_path . 'cache/aw_arcade_certs';
 
 		if (!is_dir($dir))

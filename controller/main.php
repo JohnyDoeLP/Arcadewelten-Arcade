@@ -978,6 +978,8 @@ class main
 			return;
 		}
 
+		$rev = (int) $this->config['aw_arcade_certs_rev'];
+
 		foreach ($this->certs->for_user($user_id) as $cert)
 		{
 			$id = (int) $cert['cert_id'];
@@ -988,9 +990,11 @@ class main
 					? $this->language->lang('AW_ARCADE_CERT_LINE_SEASON', $this->user->format_date((int) $cert['cert_end'], 'd.m.Y'))
 					: $this->language->lang('AW_ARCADE_CERT_LINE_TOURNEY', $cert['cert_title']),
 				'PLACE'			=> $this->language->lang('AW_ARCADE_CERT_PLACE_' . max(1, min(3, (int) $cert['cert_place']))),
-				'U_SHOW'		=> $this->helper->route('arcadewelten_arcade_certificate', ['cert_id' => $id]),
-				'U_PREVIEW'		=> $this->helper->route('arcadewelten_arcade_certificate_size', ['cert_id' => $id, 'size' => 'preview']),
-				'U_DOWNLOAD'	=> $this->helper->route('arcadewelten_arcade_certificate_size', ['cert_id' => $id, 'size' => 'download']),
+				// The number changes when the kept images are thrown away, so a
+				// browser holding an old picture asks for a new one.
+				'U_SHOW'		=> $this->helper->route('arcadewelten_arcade_certificate', ['cert_id' => $id, 'v' => $rev]),
+				'U_PREVIEW'		=> $this->helper->route('arcadewelten_arcade_certificate_size', ['cert_id' => $id, 'size' => 'preview', 'v' => $rev]),
+				'U_DOWNLOAD'	=> $this->helper->route('arcadewelten_arcade_certificate_size', ['cert_id' => $id, 'size' => 'download', 'v' => $rev]),
 			]);
 		}
 	}

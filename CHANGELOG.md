@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **Fix: the button for throwing the kept certificate images away refused the form.** It checked a form key by a name that is never set, so it answered every press with "the submitted form was invalid"
+- The address of a certificate now carries a number that changes whenever the kept images are thrown away. Without it the address stayed the same after a repair, and a browser that had been handed an empty sheet went on showing that sheet for a day
+
 ## 0.42.1-beta (2026-12-01)
 
 - **Fix: certificates came out blank on some servers.** The font was handed to the drawing library as a relative path. Given one, the library looks in GDFONTPATH first and only then where the arcade meant, so on a server where that variable is set the font was never found and the sheet came out with its frame, its wreath and no writing at all – including the ones posted with a season result. The full path is passed now, the file is checked before it is used, and a certificate whose font cannot be read says so instead of coming out empty
