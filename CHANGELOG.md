@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.42.2-beta (2026-12-01)
 
 - **Fix: the button for throwing the kept certificate images away refused the form.** It checked a form key by a name that is never set, so it answered every press with "the submitted form was invalid"
 - The address of a certificate now carries a number that changes whenever the kept images are thrown away. Without it the address stayed the same after a repair, and a browser that had been handed an empty sheet went on showing that sheet for a day
