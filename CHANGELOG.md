@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 1.0.0-RC1 (2026-12-01)
 
+- **The feature set is frozen.** From here to 1.0.0 only what is broken gets fixed and the round of tidying up gets done; everything else waits for 1.1. Each step of that round comes out as its own candidate, with a few days between them
 - **The import looks harder before it turns a game away.** A game whose install file names an interface the arcade does not know was checked against the game file, but only for one exact string – so a game that puts its address together at run time, or spells it differently, fell through. The pieces are now looked for separately. When the game file says nothing, the files that sit beside it in gamedata are read as well, packed ones unpacked, because in several packages it is a small bridge beside the game that does the talking. An LZMA-packed game, which cannot be read at all, is no longer given up on for that reason alone
 - A v32game.txt beside a game is the clearest word there is about what it speaks, and is no longer overruled by a guess from inside the game file
 

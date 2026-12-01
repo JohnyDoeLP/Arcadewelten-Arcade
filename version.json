@@ -1,10 +1,10 @@
 {
 	"stable": {},
 	"unstable": {
-		"0": {
-			"current": "0.42.2-beta",
-			"announcement": "https://github.com/JohnyDoeLP/Arcadewelten-Arcade/releases/tag/v0.42.2-beta",
-			"download": "https://github.com/JohnyDoeLP/Arcadewelten-Arcade/releases/tag/v0.42.2-beta",
+		"1": {
+			"current": "1.0.0-RC1",
+			"announcement": "https://github.com/JohnyDoeLP/Arcadewelten-Arcade/releases/tag/v1.0.0-RC1",
+			"download": "https://github.com/JohnyDoeLP/Arcadewelten-Arcade/releases/tag/v1.0.0-RC1",
 			"eol": null,
 			"security": false
 		}

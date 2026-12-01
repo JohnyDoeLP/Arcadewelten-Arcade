@@ -41,6 +41,8 @@ Suggestions are welcome – the list grows with the community.
 
 ## Next
 
+**The feature set is frozen as of 1.0.0-RC1.** Nothing from the list below this section goes in before 1.0.0 is out, however tempting – a release candidate that keeps growing never becomes a release. What still goes in: anything that is broken, and the round of tidying up named here. Every step is released as its own candidate, with a few days between them, so a mistake has room to show itself before the next change sits on top of it.
+
 Only the round before **1.0.0** is left: cleaning up, testing and going through the documentation. With it comes the end of the beta, and the moment to submit the arcade to the phpBB extension database.
 
 On that list:
