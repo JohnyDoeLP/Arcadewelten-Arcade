@@ -85,9 +85,21 @@ class certificate
 	 */
 	protected function font($name)
 	{
-		$own = $this->root_path . 'arcade/fonts/' . $name . '.ttf';
+		// GD gets the full path. Handed a relative one, it searches GDFONTPATH
+		// first and only then the working directory, so on a server where
+		// that variable is set the font is simply not found - and the sheet
+		// comes out with its frame and no writing on it.
+		foreach ([$this->root_path . 'arcade/fonts/' . $name . '.ttf', $this->ext_path . 'fonts/' . $name . '.ttf'] as $path)
+		{
+			$real = realpath($path);
 
-		return is_file($own) ? $own : $this->ext_path . 'fonts/' . $name . '.ttf';
+			if ($real !== false && is_readable($real) && filesize($real) > 0)
+			{
+				return $real;
+			}
+		}
+
+		return '';
 	}
 
 	/**
@@ -104,6 +116,16 @@ class certificate
 		$theme = in_array($theme, self::themes(), true) ? $theme : 'classic';
 
 		$data = $this->strings($cert);
+
+		// Without a usable font the sheet would come out empty, frame and all,
+		// and nobody looking at it could tell why. Better to say so.
+		foreach (['serif', 'serif-bold', 'serif-italic', 'sans', 'sans-bold', 'sans-light'] as $needed)
+		{
+			if ($this->font($needed) === '')
+			{
+				throw new \RuntimeException('AW_ARCADE_CERT_NO_FONT');
+			}
+		}
 
 		$this->im = imagecreatetruecolor(self::W * self::S, self::H * self::S);
 		imagealphablending($this->im, true);

@@ -1027,7 +1027,15 @@ class main
 
 		$theme = (string) $this->config['aw_arcade_certs_theme'];
 		$width = $size === 'preview' ? 380 : 0;
-		$png = $this->cached_certificate($cert, $theme, $size, $width);
+
+		try
+		{
+			$png = $this->cached_certificate($cert, $theme, $size, $width);
+		}
+		catch (\RuntimeException $e)
+		{
+			throw new \phpbb\exception\http_exception(500, $e->getMessage());
+		}
 
 		$headers = [
 			'Content-Type'	=> 'image/png',

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Fix: certificates came out blank on some servers.** The font was handed to the drawing library as a relative path. Given one, the library looks in GDFONTPATH first and only then where the arcade meant, so on a server where that variable is set the font was never found and the sheet came out with its frame, its wreath and no writing at all – including the ones posted with a season result. The full path is passed now, the file is checked before it is used, and a certificate whose font cannot be read says so instead of coming out empty
+- A button in the settings throws the kept certificate images away. They were only discarded when the design was changed, so a repaired certificate kept showing the old picture
 - A search engine fetching a game no longer raises the download count. The play counter has always left bots out; the download counter, added later, did not
 
 ## 0.42.0-beta (2026-11-30)

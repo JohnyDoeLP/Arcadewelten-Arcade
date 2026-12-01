@@ -195,6 +195,21 @@ class main_module
 			redirect($this->u_action);
 		}
 
+		if ($this->request->is_set_post('clear_certs'))
+		{
+			if (!check_form_key('aw_arcade_settings'))
+			{
+				trigger_error($this->language->lang('FORM_INVALID') . adm_back_link($this->u_action), E_USER_WARNING);
+			}
+
+			// Certificates are drawn once and kept. After a change to the
+			// fonts or a repair there has to be a way to throw the old
+			// sheets away without changing the design to force it.
+			$this->clear_cert_cache();
+
+			trigger_error($this->language->lang('ACP_AW_ARCADE_CERTS_CLEARED') . adm_back_link($this->u_action));
+		}
+
 		if ($this->request->is_set_post('submit'))
 		{
 			$this->check_form();

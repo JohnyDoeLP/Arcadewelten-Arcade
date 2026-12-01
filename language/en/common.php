@@ -388,6 +388,7 @@ $lang = array_merge($lang, [
 	'AW_ARCADE_CERT_LINE_SEASON'	=> 'Season up to %s',
 	'AW_ARCADE_CERT_LINE_TOURNEY'	=> 'Tournament “%s”',
 	'AW_ARCADE_NO_CERT'				=> 'There is no such certificate.',
+	'AW_ARCADE_CERT_NO_FONT'	=> 'The certificate cannot be drawn: the extension’s font files cannot be read. They live in ext/arcadewelten/arcade/fonts/ and have to be uploaded as binary.',
 	'AW_ARCADE_CERT_NO_GD'			=> 'Certificates need the GD library with FreeType. Your server does not have it.',
 	'AW_ARCADE_DOWNLOAD'				=> 'Download',
 	'AW_ARCADE_DOWNLOAD_OFF'			=> 'Games cannot be downloaded from this arcade.',

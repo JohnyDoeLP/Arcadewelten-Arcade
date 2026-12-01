@@ -200,6 +200,10 @@
 			</select></dd>
 		</dl>
 		<dl>
+			<dt><label>{{ lang('ACP_AW_ARCADE_CERTS_CLEAR') }}{{ lang('COLON') }}</label><br><span>{{ lang('ACP_AW_ARCADE_CERTS_CLEAR_EXPLAIN') }}</span></dt>
+			<dd><input class="button2" type="submit" name="clear_certs" value="{{ lang('ACP_AW_ARCADE_CERTS_CLEAR_NOW') }}"></dd>
+		</dl>
+		<dl>
 			<dt><label>{{ lang('ACP_AW_ARCADE_CERTS_POST') }}{{ lang('COLON') }}</label><br><span>{{ lang('ACP_AW_ARCADE_CERTS_POST_EXPLAIN') }}</span></dt>
 			<dd>
 				<label><input type="radio" class="radio" name="aw_certs_post" value="1"{% if AW_CERTS_POST %} checked{% endif %}> {{ lang('YES') }}</label>

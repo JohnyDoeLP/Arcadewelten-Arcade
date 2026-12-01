@@ -388,6 +388,7 @@ $lang = array_merge($lang, [
 	'AW_ARCADE_CERT_LINE_SEASON'	=> 'Saison bis %s',
 	'AW_ARCADE_CERT_LINE_TOURNEY'	=> 'Turnier „%s“',
 	'AW_ARCADE_NO_CERT'				=> 'Diese Urkunde gibt es nicht.',
+	'AW_ARCADE_CERT_NO_FONT'	=> 'Die Urkunde kann nicht gezeichnet werden: die Schriftdateien der Erweiterung sind nicht lesbar. Sie liegen in ext/arcadewelten/arcade/fonts/ und müssen binär hochgeladen sein.',
 	'AW_ARCADE_CERT_NO_GD'			=> 'Urkunden brauchen die GD-Bibliothek mit FreeType. Dein Server hat sie nicht.',
 	'AW_ARCADE_DOWNLOAD'				=> 'Herunterladen',
 	'AW_ARCADE_DOWNLOAD_OFF'			=> 'Spiele können in dieser Spielhalle nicht heruntergeladen werden.',
