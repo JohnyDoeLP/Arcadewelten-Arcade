@@ -54,6 +54,7 @@ On that list:
 Ideas for after 1.0.0, in no particular order:
 
 - **A tab in the member's profile** leading to the statistics page. The line under the avatar in topics is already there
+- **Closing a season by itself**: a cron that closes the running season on the planned end instead of waiting for the button. Off unless switched on, because closing pays out points, writes the certificates, posts the result and clears the highscores – none of which can be taken back. The date is only shown to the players today
 - **Game of the week**: a game picked in the ACP that is shown on the arcade start page and in the block on the board index
 - **Badges** beyond the medals, for things like 100 rounds played or a record in every game of a category
 - **Comments on the game page** instead of only the link to the forum topic (the topic stays, so nothing is lost for the forum)
