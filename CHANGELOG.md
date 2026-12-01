@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **The import looks harder before it turns a game away.** A game whose install file names an interface the arcade does not know was checked against the game file, but only for one exact string – so a game that puts its address together at run time, or spells it differently, fell through. The pieces are now looked for separately. When the game file says nothing, the files that sit beside it in gamedata are read as well, packed ones unpacked, because in several packages it is a small bridge beside the game that does the talking. An LZMA-packed game, which cannot be read at all, is no longer given up on for that reason alone
+- A v32game.txt beside a game is the clearest word there is about what it speaks, and is no longer overruled by a guess from inside the game file
+
 ## 0.42.2-beta (2026-12-01)
 
 - **Fix: the button for throwing the kept certificate images away refused the form.** It checked a form key by a name that is never set, so it answered every press with "the submitted form was invalid"

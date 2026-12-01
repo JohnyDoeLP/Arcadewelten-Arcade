@@ -360,7 +360,9 @@ class importer
 		}
 
 		// Many packages label v32 games wrongly; a v32game.txt in gamedata is decisive.
-		if (is_file($this->root_path . self::GAMEDATA_PATH . $game['scorevar'] . '/v32game.txt'))
+		$marked_v32 = is_file($this->root_path . self::GAMEDATA_PATH . $game['scorevar'] . '/v32game.txt');
+
+		if ($marked_v32)
 		{
 			$game['save_type'] = games::SAVE_IBPROV3;
 			$game['supported'] = true;
@@ -428,7 +430,7 @@ class importer
 		// The declared score interface is often wrong; the SWF itself tells which URLs it calls.
 		if ($game['type'] === games::TYPE_FLASH && $game['supported'])
 		{
-			$check = $this->inspect_swf($base . $game['file']);
+			$check = $this->inspect_swf($base . $game['file'], $this->root_path . self::GAMEDATA_PATH . $game['scorevar']);
 
 			if ($check['problem'] === 'DAMAGED')
 			{
@@ -440,7 +442,7 @@ class importer
 				$game['supported'] = false;
 				$game['reason'] = 'PHPBBARCADE_GAME';
 			}
-			else if ($check['type'] !== null)
+			else if ($check['type'] !== null && !$marked_v32)
 			{
 				if ($declared_unknown !== '')
 				{
@@ -497,7 +499,7 @@ class importer
 	 *
 	 * @return array ['type' => games::SAVE_*|-1|null, 'problem' => ''|'DAMAGED'|'COMPRESSED'|'NONE']
 	 */
-	public function inspect_swf($file)
+	public function inspect_swf($file, $gamedata_dir = '')
 	{
 		$data = @file_get_contents($file);
 
@@ -510,7 +512,15 @@ class importer
 
 		if ($sig === 'ZWS')
 		{
-			// LZMA compressed: Ruffle plays it, but we cannot look inside.
+			// LZMA packed: Ruffle plays it, we cannot look inside. The files
+			// beside it may still say what the game talks to.
+			$beside = $this->inspect_gamedata($gamedata_dir);
+
+			if ($beside !== null)
+			{
+				return ['type' => $beside, 'problem' => ''];
+			}
+
 			return ['type' => null, 'problem' => 'COMPRESSED'];
 		}
 
@@ -528,12 +538,18 @@ class importer
 			return ['type' => null, 'problem' => 'DAMAGED'];
 		}
 
-		if (stripos($data, 'autocom=arcade') !== false)
+		// Looked for in pieces, not as one string: a game may put its address
+		// together at run time, so the parts sit apart from each other in the
+		// file. v3 first - those games also carry the older words.
+		if (stripos($data, 'autocom=arcade') !== false
+			|| stripos($data, 'verifyscore') !== false
+			|| (stripos($data, 'savescore') !== false && stripos($data, 'enscore') !== false))
 		{
 			return ['type' => games::SAVE_IBPROV3, 'problem' => ''];
 		}
 
-		if (stripos($data, 'act=Arcade&do=newscore') !== false)
+		if (stripos($data, 'do=newscore') !== false
+			|| (stripos($data, 'act=arcade') !== false && stripos($data, 'gname') !== false))
 		{
 			return ['type' => games::SAVE_IBPRO, 'problem' => ''];
 		}
@@ -548,7 +564,68 @@ class importer
 			return ['type' => -1, 'problem' => ''];
 		}
 
+		// Some packages keep the talking to the arcade beside the game rather
+		// than inside it. The folder is where v32game.txt lives, so this is
+		// the same place, read for more than that one name.
+		$beside = $this->inspect_gamedata($gamedata_dir);
+
+		if ($beside !== null)
+		{
+			return ['type' => $beside, 'problem' => ''];
+		}
+
 		return ['type' => null, 'problem' => 'NONE'];
+	}
+
+	/**
+	 * The same look, taken through the files that sit beside a game.
+	 *
+	 * @return int|null games::SAVE_* or null
+	 */
+	protected function inspect_gamedata($dir)
+	{
+		if ($dir === '' || !is_dir($dir))
+		{
+			return null;
+		}
+
+		if (is_file(rtrim($dir, '/') . '/v32game.txt'))
+		{
+			return games::SAVE_IBPROV3;
+		}
+
+		$seen = 0;
+
+		foreach ((array) glob(rtrim($dir, '/') . '/*.{txt,js,xml,swf,php}', GLOB_BRACE) as $file)
+		{
+			// A handful of small files, not a whole game folder
+			if (++$seen > 40 || !is_file($file) || filesize($file) > 2097152)
+			{
+				continue;
+			}
+
+			$data = (string) @file_get_contents($file);
+
+			// A packed SWF beside the game is usually the piece that does the
+			// talking, so it is unpacked like the game itself.
+			if (substr($data, 0, 3) === 'CWS')
+			{
+				$plain = @gzuncompress(substr($data, 8));
+				$data = is_string($plain) ? $plain : $data;
+			}
+
+			if (stripos($data, 'autocom=arcade') !== false || stripos($data, 'verifyscore') !== false)
+			{
+				return games::SAVE_IBPROV3;
+			}
+
+			if (stripos($data, 'do=newscore') !== false)
+			{
+				return games::SAVE_IBPRO;
+			}
+		}
+
+		return null;
 	}
 
 	/**
