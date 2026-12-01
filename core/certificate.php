@@ -89,7 +89,16 @@ class certificate
 		// first and only then the working directory, so on a server where
 		// that variable is set the font is simply not found - and the sheet
 		// comes out with its frame and no writing on it.
-		foreach ([$this->root_path . 'arcade/fonts/' . $name . '.ttf', $this->ext_path . 'fonts/' . $name . '.ttf'] as $path)
+		$paths = [
+			// A font of the board's own comes first
+			$this->root_path . 'arcade/fonts/' . $name . '.ttf',
+			$this->ext_path . 'fonts/' . $name . '.ttf',
+			// Worked out from this file itself: needs neither the board's
+			// root path nor the directory the request happens to run in
+			dirname(__DIR__) . '/fonts/' . $name . '.ttf',
+		];
+
+		foreach ($paths as $path)
 		{
 			$real = realpath($path);
 
