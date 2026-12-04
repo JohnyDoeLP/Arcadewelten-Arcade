@@ -174,11 +174,18 @@ services:
             - '@request'
             - '%core.root_path%'
 
+    arcadewelten.arcade.cachetag:
+        class: arcadewelten\arcade\core\cachetag
+        arguments:
+            - '@arcadewelten.arcade.games'
+            - '%core.root_path%'
+
     arcadewelten.arcade.packer:
         class: arcadewelten\arcade\core\packer
         arguments:
             - '@arcadewelten.arcade.games'
             - '%core.root_path%'
+            - '@arcadewelten.arcade.cachetag'
 
     arcadewelten.arcade.unpacker:
         class: arcadewelten\arcade\core\unpacker
@@ -193,6 +200,7 @@ services:
             - '@config'
             - '%core.root_path%'
             - '@arcadewelten.arcade.external'
+            - '@arcadewelten.arcade.cachetag'
 
     arcadewelten.arcade.access:
         class: arcadewelten\arcade\core\access

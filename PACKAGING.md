@@ -137,3 +137,16 @@ Upload it yourself once and play it to the end. Four things to look at:
 If the score does not arrive, check whether the folder, the installation file
 and `game_scorevar` really carry the same name, spelling and capitals
 included. On a Linux server `MyGame` and `mygame` are two different things.
+
+## The version marker in the game files
+
+After the arcade has written a game to disk it reads the game's own pages and
+stylesheets once and puts a marker on every address in them that points at a
+file of the game: `game.js` becomes `game.js?awv=1770000000`. It is there so
+that a player who already has the old files gets the new ones after an update
+instead of a mixture. Nothing is renamed and nothing is moved; only the address
+changes, and the next upload writes a new marker over the old one.
+
+So do not be surprised to find it in the files on the server. A game handed out
+again as a ZIP leaves without it. If you prepare a package by hand, leave the
+marker out – the arcade puts its own on when the game arrives.

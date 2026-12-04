@@ -39,6 +39,7 @@ Suggestions are welcome – the list grows with the community.
 - 0.41 – strict mode, so the browser loads a game's files only from the own server, and the running season shown on the arcade page
 - 0.42 – the records most recently taken, shown on the arcade page; switching strict mode off no longer takes the protection of the install files with it
 - 1.0.0-RC1 – the feature set frozen, and an import that looks harder before it turns a game away: the parts of a score address are looked for separately, the files beside a game are read when the game itself says nothing, and a v32game.txt is no longer overruled by a guess
+- 1.0.0-RC2 – the files a game pulls in itself carry a version marker too, so an updated game no longer arrives half new and half out of the browser's own store
 
 ## Next
 
@@ -48,7 +49,6 @@ Only the round before **1.0.0** is left: cleaning up, testing and going through 
 
 On that list:
 
-- Give the files a game loads itself a version marker too. The main file already carries one, so an updated game arrives at once, but what it pulls in – scripts, styles, images – can still come out of the browser's own store. Noticeable for anyone who uploads a new version of a game of their own
 - Build the queries that join several tables with `$db->sql_build_query()` instead of writing the JOIN into the SQL string. phpBB's developer documentation asks for it where more than one table is joined, so that the statement works on every database phpBB supports. About twenty queries across nine files; nothing is broken today, but a reviewer of the extension database will look for it
 
 ## 1.1 and later

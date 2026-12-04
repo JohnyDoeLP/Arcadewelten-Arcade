@@ -63,6 +63,9 @@ class main_module
 	protected $sitemap;
 	/** @var \arcadewelten\arcade\core\unpacker */
 	protected $unpacker;
+
+	/** @var \arcadewelten\arcade\core\cachetag */
+	protected $cachetag;
 	/** @var \arcadewelten\arcade\core\certificate */
 	protected $certificate;
 	/** @var \arcadewelten\arcade\core\certs */
@@ -84,6 +87,7 @@ class main_module
 		$this->scores = $phpbb_container->get('arcadewelten.arcade.scores');
 		$this->sitemap = $phpbb_container->get('arcadewelten.arcade.sitemap');
 		$this->unpacker = $phpbb_container->get('arcadewelten.arcade.unpacker');
+		$this->cachetag = $phpbb_container->get('arcadewelten.arcade.cachetag');
 		$this->certificate = $phpbb_container->get('arcadewelten.arcade.certificate');
 		$this->certs = $phpbb_container->get('arcadewelten.arcade.certs');
 		$this->importer = $phpbb_container->get('arcadewelten.arcade.importer');
@@ -1778,6 +1782,11 @@ class main_module
 
 			trigger_error($text . adm_back_link($this->u_action), E_USER_WARNING);
 		}
+
+		// The files the game pulls in itself get a fresh marker, so a player who
+		// already has the old ones gets the new ones instead of a mixture.
+		$scorevar = $this->games->scorevar_of_dir($dir);
+		$this->cachetag->stamp_game($dir, $scorevar !== '' ? $scorevar : $dir);
 
 		$message = $this->language->lang($this->unpacker->replaced ? 'ACP_AW_ARCADE_ZIP_REPLACED' : 'ACP_AW_ARCADE_ZIP_DONE', $dir);
 

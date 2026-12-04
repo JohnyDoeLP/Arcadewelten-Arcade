@@ -226,6 +226,28 @@ class games
 	}
 
 	/**
+	 * The score variable of an installed game, found by its folder.
+	 *
+	 * Used after a game's files were written again: the gamedata folder is
+	 * named after the score variable, not after the game folder, and the two
+	 * are not always the same.
+	 *
+	 * @param string $dir the game folder
+	 * @return string the score variable, or an empty string when no game uses that folder
+	 */
+	public function scorevar_of_dir($dir)
+	{
+		$sql = 'SELECT game_scorevar
+			FROM ' . $this->games_table . "
+			WHERE game_dir = '" . $this->db->sql_escape((string) $dir) . "'";
+		$result = $this->db->sql_query_limit($sql, 1);
+		$row = $this->db->sql_fetchrow($result);
+		$this->db->sql_freeresult($result);
+
+		return $row ? (string) $row['game_scorevar'] : '';
+	}
+
+	/**
 	 * Sort orders for the game list (key => ORDER BY).
 	 */
 	const SORTS = [

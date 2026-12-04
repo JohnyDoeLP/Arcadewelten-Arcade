@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-RC2 (2026-12-04)
+
+- **The files a game pulls in itself now carry a version marker too.** The address of a game's main file has carried one for a while, so a browser fetches that file again after an update. What the file then pulls in – its scripts, its stylesheet, its pictures – kept the address it had before, and a browser holding the old copies had no reason to ask for them again: the player got the new main file and the old rest, which looks like a broken game and was only cured by emptying the browser's store by hand. The game's own pages and stylesheets are now read once after the files are written and every address in them that points at a file of the game gets the marker. Nothing is renamed and nothing is moved, only the address changes. This happens when a game is imported and whenever a game is uploaded or replaced as a ZIP in the ACP – which is the way to bring an updated game in. Out of reach are the addresses a game puts together while it runs, in a script or inside a SWF: those are written down nowhere the arcade could read them
+- A game handed out as a ZIP leaves without that marker. What the arcade gives out is the game as it came, not the game with the arcade's bookkeeping in it; another arcade writes its own marker when the game arrives there
+
 ## 1.0.0-RC1 (2026-12-01)
 
 - **The feature set is frozen.** From here to 1.0.0 only what is broken gets fixed and the round of tidying up gets done; everything else waits for 1.1. Each step of that round comes out as its own candidate, with a few days between them

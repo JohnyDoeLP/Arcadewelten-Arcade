@@ -27,12 +27,16 @@ class importer
 	/** @var external|null */
 	protected $external;
 
-	public function __construct(games $games, \phpbb\config\config $config, $root_path, ?external $external = null)
+	/** @var cachetag|null */
+	protected $cachetag;
+
+	public function __construct(games $games, \phpbb\config\config $config, $root_path, ?external $external = null, ?cachetag $cachetag = null)
 	{
 		$this->external = $external;
 		$this->games = $games;
 		$this->config = $config;
 		$this->root_path = $root_path;
+		$this->cachetag = $cachetag;
 	}
 
 	/**
@@ -670,6 +674,14 @@ class importer
 					'game_external_checked'	=> $this->external ? 1 : 0,
 					'game_plays'		=> 0,
 				]);
+
+				// The files the game pulls in itself get the marker that makes a
+				// browser fetch them again after the next update.
+				if ($this->cachetag)
+				{
+					$this->cachetag->stamp_game($g['dir'], $g['scorevar']);
+				}
+
 				$count++;
 			}
 			catch (\Exception $e)

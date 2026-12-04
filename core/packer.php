@@ -27,10 +27,14 @@ class packer
 	/** @var string */
 	protected $root_path;
 
-	public function __construct(games $games, $root_path)
+	/** @var cachetag|null */
+	protected $cachetag;
+
+	public function __construct(games $games, $root_path, ?cachetag $cachetag = null)
 	{
 		$this->games = $games;
 		$this->root_path = $root_path;
+		$this->cachetag = $cachetag;
 	}
 
 	public function available()
@@ -97,6 +101,18 @@ class packer
 
 		foreach ($files as $name => $path)
 		{
+			// Pages and stylesheets carry our version marker while they sit in
+			// this arcade. What is handed out is the game as it came, so the
+			// marker comes off again on the way into the archive. Whoever puts
+			// the game up somewhere else gets a fresh one there.
+			$clean = $this->cachetag ? $this->clean_copy($path) : '';
+
+			if ($clean !== '')
+			{
+				$zip->addFromString($name, $clean);
+				continue;
+			}
+
 			$zip->addFile($path, $name);
 		}
 
@@ -108,6 +124,34 @@ class packer
 		}
 
 		return $tmp;
+	}
+
+	/**
+	 * One file without our version marker, or an empty string when the file
+	 * carries none and can go into the archive as it lies on disk.
+	 *
+	 * @param string $path the file
+	 * @return string
+	 */
+	protected function clean_copy($path)
+	{
+		$ext = strtolower((string) pathinfo($path, PATHINFO_EXTENSION));
+
+		if (!in_array($ext, cachetag::EXTENSIONS, true) || filesize($path) > cachetag::MAX_BYTES)
+		{
+			return '';
+		}
+
+		$content = @file_get_contents($path);
+
+		if ($content === false || $content === '')
+		{
+			return '';
+		}
+
+		$clean = $this->cachetag->strip($content, $ext);
+
+		return ($clean === $content) ? '' : $clean;
 	}
 
 	/**
