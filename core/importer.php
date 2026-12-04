@@ -679,7 +679,12 @@ class importer
 				// browser fetch them again after the next update.
 				if ($this->cachetag)
 				{
-					$this->cachetag->stamp_game($g['dir'], $g['scorevar']);
+					$row = $this->games->get_game(end($this->last_imported), false);
+
+					if ($row)
+					{
+						$this->cachetag->refresh($row);
+					}
 				}
 
 				$count++;

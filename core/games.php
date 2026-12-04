@@ -226,25 +226,38 @@ class games
 	}
 
 	/**
-	 * The score variable of an installed game, found by its folder.
+	 * An installed game, found by its folder.
 	 *
 	 * Used after a game's files were written again: the gamedata folder is
 	 * named after the score variable, not after the game folder, and the two
 	 * are not always the same.
 	 *
 	 * @param string $dir the game folder
-	 * @return string the score variable, or an empty string when no game uses that folder
+	 * @return array|false the game, or false when no game uses that folder
 	 */
-	public function scorevar_of_dir($dir)
+	public function game_by_dir($dir)
 	{
-		$sql = 'SELECT game_scorevar
+		$sql = 'SELECT *
 			FROM ' . $this->games_table . "
 			WHERE game_dir = '" . $this->db->sql_escape((string) $dir) . "'";
 		$result = $this->db->sql_query_limit($sql, 1);
 		$row = $this->db->sql_fetchrow($result);
 		$this->db->sql_freeresult($result);
 
-		return $row ? (string) $row['game_scorevar'] : '';
+		return $row ?: false;
+	}
+
+	/**
+	 * Writes down when a game's files last got their version marker.
+	 *
+	 * @param int $game_id the game
+	 * @param int $rev     the marker that was written
+	 */
+	public function set_stamp($game_id, $rev)
+	{
+		$this->db->sql_query('UPDATE ' . $this->games_table . '
+			SET game_stamp = ' . (int) $rev . '
+			WHERE game_id = ' . (int) $game_id);
 	}
 
 	/**

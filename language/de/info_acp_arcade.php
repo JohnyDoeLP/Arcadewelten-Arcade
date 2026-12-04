@@ -23,6 +23,7 @@ $lang = array_merge($lang, [
 	'ACP_AW_ARCADE_ADD'		=> 'Spiele hinzufügen',
 	'ACP_AW_ARCADE_CATS'		=> 'Kategorien',
 	'ACP_AW_ARCADE_REVIEW'		=> 'Prüfliste',
+	'LOG_AW_ARCADE_RESTAMPED'	=> '<strong>Spielhalle: Versionsstempel erneuert</strong><br>» %1$s Spiele, %2$s Dateien geändert',
 	'LOG_AW_ARCADE_SEASON_CLOSED'	=> '<strong>Spielhalle: Saison abgeschlossen</strong><br>» %1$s Punkte an %2$s Mitglieder, Bestenlisten geleert: %3$s, Spielezähler zurückgesetzt: %4$s',
 	'ACP_AW_ARCADE_TOURNEYS'		=> 'Turniere',
 	'LOG_AW_ARCADE_TOURNEY_ADDED'	=> '<strong>Spielhalle: Turnier angelegt</strong><br>» %s',

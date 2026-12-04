@@ -150,3 +150,9 @@ changes, and the next upload writes a new marker over the old one.
 So do not be surprised to find it in the files on the server. A game handed out
 again as a ZIP leaves without it. If you prepare a package by hand, leave the
 marker out – the arcade puts its own on when the game arrives.
+
+Copying a new version onto the server by FTP works as well: the arcade sees
+that the main file is younger than the marker and writes a fresh one before the
+next player starts the game. Only if you swap a single file below the game and
+leave the main file untouched is there nothing to go by. Then pick the game in
+the ACP list of games and choose **write a fresh version marker**.

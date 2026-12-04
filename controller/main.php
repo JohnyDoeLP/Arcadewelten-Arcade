@@ -52,15 +52,19 @@ class main
 	/** @var \arcadewelten\arcade\core\certificate|null */
 	protected $certificate;
 
+	/** @var \arcadewelten\arcade\core\cachetag|null */
+	protected $cachetag;
+
 	/** @var \arcadewelten\arcade\core\packer|null */
 	protected $packer;
 
 	/** @var \arcadewelten\arcade\core\season|null */
 	protected $season;
 
-	public function __construct(games $games, \arcadewelten\arcade\core\scores $scores, \arcadewelten\arcade\core\access $access, \arcadewelten\arcade\core\points $points, ratings $ratings, \arcadewelten\arcade\core\recent $recent, \arcadewelten\arcade\core\duels $duels, \arcadewelten\arcade\core\forum $forum, \arcadewelten\arcade\core\favorites $favorites, \arcadewelten\arcade\core\reports $reports, \phpbb\config\config $config, \phpbb\controller\helper $helper, \phpbb\template\template $template, \phpbb\language\language $language, \phpbb\user $user, \phpbb\request\request_interface $request, \phpbb\pagination $pagination, $root_path, \arcadewelten\arcade\core\tourneys $tourneys, \arcadewelten\arcade\core\tourney_jobs $tourney_jobs, \arcadewelten\arcade\core\jackpot $jackpot, ?\arcadewelten\arcade\core\sitemap $sitemap = null, ?\arcadewelten\arcade\core\stats $stats = null, ?\arcadewelten\arcade\core\certs $certs = null, ?\arcadewelten\arcade\core\certificate $certificate = null, ?\arcadewelten\arcade\core\packer $packer = null, ?\arcadewelten\arcade\core\season $season = null)
+	public function __construct(games $games, \arcadewelten\arcade\core\scores $scores, \arcadewelten\arcade\core\access $access, \arcadewelten\arcade\core\points $points, ratings $ratings, \arcadewelten\arcade\core\recent $recent, \arcadewelten\arcade\core\duels $duels, \arcadewelten\arcade\core\forum $forum, \arcadewelten\arcade\core\favorites $favorites, \arcadewelten\arcade\core\reports $reports, \phpbb\config\config $config, \phpbb\controller\helper $helper, \phpbb\template\template $template, \phpbb\language\language $language, \phpbb\user $user, \phpbb\request\request_interface $request, \phpbb\pagination $pagination, $root_path, \arcadewelten\arcade\core\tourneys $tourneys, \arcadewelten\arcade\core\tourney_jobs $tourney_jobs, \arcadewelten\arcade\core\jackpot $jackpot, ?\arcadewelten\arcade\core\sitemap $sitemap = null, ?\arcadewelten\arcade\core\stats $stats = null, ?\arcadewelten\arcade\core\certs $certs = null, ?\arcadewelten\arcade\core\certificate $certificate = null, ?\arcadewelten\arcade\core\packer $packer = null, ?\arcadewelten\arcade\core\season $season = null, ?\arcadewelten\arcade\core\cachetag $cachetag = null)
 	{
 		$this->season = $season;
+		$this->cachetag = $cachetag;
 		$this->games = $games;
 		$this->scores = $scores;
 		$this->access = $access;
@@ -468,6 +472,14 @@ class main
 
 		add_form_key('aw_arcade_play');
 		$this->assign_rating($game);
+
+		// A game brought in by FTP has files younger than the marker in them,
+		// and nothing of the arcade ran to put that right. It is put right here,
+		// before the first player is handed the old addresses.
+		if ($this->cachetag && $this->cachetag->stale($game))
+		{
+			$this->cachetag->refresh($game);
+		}
 
 		$board_url = generate_board_url() . '/';
 		$type = (int) $game['game_type'];

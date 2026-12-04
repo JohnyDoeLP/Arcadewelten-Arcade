@@ -66,6 +66,9 @@ class main_module
 
 	/** @var \arcadewelten\arcade\core\cachetag */
 	protected $cachetag;
+
+	/** @var \phpbb\log\log_interface */
+	protected $log;
 	/** @var \arcadewelten\arcade\core\certificate */
 	protected $certificate;
 	/** @var \arcadewelten\arcade\core\certs */
@@ -106,6 +109,7 @@ class main_module
 		$this->external = $phpbb_container->get('arcadewelten.arcade.external');
 		$this->jackpot = $phpbb_container->get('arcadewelten.arcade.jackpot');
 		$this->user = $phpbb_container->get('user');
+		$this->log = $phpbb_container->get('log');
 		$this->root_path = $phpbb_container->getParameter('core.root_path');
 
 		$this->language->add_lang(['common', 'acp'], 'arcadewelten/arcade');
@@ -709,6 +713,29 @@ class main_module
 			{
 				$topics = $this->forum->announce_games(array_filter($ids), true);
 				trigger_error($this->language->lang('ACP_AW_ARCADE_POSTED', $topics) . adm_back_link($this->u_action), $this->forum->enabled() ? E_USER_NOTICE : E_USER_WARNING);
+			}
+
+			// A new version brought in by FTP that left the main file alone
+			// gives the arcade nothing to notice. This is the way to say so.
+			if ($bulk_action === 'restamp')
+			{
+				$games = 0;
+				$files = 0;
+
+				foreach (array_filter($ids) as $id)
+				{
+					$row = $this->games->get_game($id, false);
+
+					if ($row)
+					{
+						$files += $this->cachetag->refresh($row);
+						$games++;
+					}
+				}
+
+				$this->log->add('admin', $this->user->data['user_id'], $this->user->ip, 'LOG_AW_ARCADE_RESTAMPED', false, [$games, $files]);
+
+				trigger_error($this->language->lang('ACP_AW_ARCADE_RESTAMPED', $games, $files) . adm_back_link($this->u_action));
 			}
 
 			foreach (array_filter($ids) as $id)
@@ -1784,9 +1811,18 @@ class main_module
 		}
 
 		// The files the game pulls in itself get a fresh marker, so a player who
-		// already has the old ones gets the new ones instead of a mixture.
-		$scorevar = $this->games->scorevar_of_dir($dir);
-		$this->cachetag->stamp_game($dir, $scorevar !== '' ? $scorevar : $dir);
+		// already has the old ones gets the new ones instead of a mixture. A
+		// game that is not installed yet gets its date written down on import.
+		$row = $this->games->game_by_dir($dir);
+
+		if ($row)
+		{
+			$this->cachetag->refresh($row);
+		}
+		else
+		{
+			$this->cachetag->stamp_game($dir, $dir);
+		}
 
 		$message = $this->language->lang($this->unpacker->replaced ? 'ACP_AW_ARCADE_ZIP_REPLACED' : 'ACP_AW_ARCADE_ZIP_DONE', $dir);
 

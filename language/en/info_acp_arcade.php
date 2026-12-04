@@ -23,6 +23,7 @@ $lang = array_merge($lang, [
 	'ACP_AW_ARCADE_ADD'		=> 'Add games',
 	'ACP_AW_ARCADE_CATS'		=> 'Categories',
 	'ACP_AW_ARCADE_REVIEW'		=> 'Review list',
+	'LOG_AW_ARCADE_RESTAMPED'	=> '<strong>Arcade: version marker written anew</strong><br>» %1$s games, %2$s files changed',
 	'LOG_AW_ARCADE_SEASON_CLOSED'	=> '<strong>Arcade: season closed</strong><br>» %1$s points paid to %2$s members, highscores emptied: %3$s, play counters reset: %4$s',
 	'ACP_AW_ARCADE_TOURNEYS'		=> 'Tournaments',
 	'LOG_AW_ARCADE_TOURNEY_ADDED'	=> '<strong>Arcade: tournament created</strong><br>» %s',

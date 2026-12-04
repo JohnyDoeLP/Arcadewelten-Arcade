@@ -56,6 +56,51 @@ class cachetag
 	}
 
 	/**
+	 * Whether a game's files are younger than the marker in them.
+	 *
+	 * A game can also arrive by FTP, and then nothing of the arcade runs: no
+	 * marker is written, and the one standing in the pages is the old one. The
+	 * date of the game's main file gives it away, and that date is read anyway
+	 * to build the address of that file, so this costs nothing extra.
+	 *
+	 * Only the main file is looked at. Whoever swaps a single file below the
+	 * game by hand, leaving the main file alone, leaves nothing to go by - for
+	 * that there is the button in the ACP.
+	 *
+	 * @param array $game the game
+	 * @return bool
+	 */
+	public function stale(array $game)
+	{
+		$file = $this->games->game_fs_base($game) . $game['game_file'];
+
+		return (int) @filemtime($file) > (int) ($game['game_stamp'] ?? 0);
+	}
+
+	/**
+	 * Writes a fresh marker into a game's files and notes when that was.
+	 *
+	 * The note is made first. Two players starting the same game in the same
+	 * moment would otherwise both set about writing the files; this way the
+	 * second one sees the work as done and goes straight into the game.
+	 *
+	 * @param array $game the game
+	 * @return int how many files were written
+	 */
+	public function refresh(array $game)
+	{
+		$file = $this->games->game_fs_base($game) . $game['game_file'];
+
+		// Never behind the files themselves: a clock running after the file
+		// dates would leave the game looking out of date for ever.
+		$rev = max(time(), (int) @filemtime($file));
+
+		$this->games->set_stamp((int) $game['game_id'], $rev);
+
+		return $this->stamp_game($game['game_dir'], $game['game_scorevar'], $rev);
+	}
+
+	/**
 	 * Marks the files of one game, in its own folder and in a gamedata folder of its own.
 	 *
 	 * @param string $dir      the game's folder below the games path

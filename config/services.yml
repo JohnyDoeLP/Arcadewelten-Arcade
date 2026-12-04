@@ -359,6 +359,7 @@ services:
             - '@arcadewelten.arcade.certificate'
             - '@arcadewelten.arcade.packer'
             - '@arcadewelten.arcade.season'
+            - '@arcadewelten.arcade.cachetag'
 
     arcadewelten.arcade.controller.help:
         class: arcadewelten\arcade\controller\help
