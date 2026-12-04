@@ -97,7 +97,24 @@ class cachetag
 
 		$this->games->set_stamp((int) $game['game_id'], $rev);
 
-		return $this->stamp_game($game['game_dir'], $game['game_scorevar'], $rev);
+		$count = $this->stamp_game($game['game_dir'], $game['game_scorevar'], $rev);
+
+		// Writing the files puts the moment of writing on them, and with many
+		// files that moment can fall a second or more after the marker was
+		// chosen. Were it left at that, the main file would be younger than
+		// the marker beside the game, the game would look as if it had just
+		// arrived by FTP, and it would be written anew at every single start -
+		// handing every player the whole game again. So the later of the two
+		// is what gets noted.
+		clearstatcache(true, $file);
+		$after = (int) @filemtime($file);
+
+		if ($after > $rev)
+		{
+			$this->games->set_stamp((int) $game['game_id'], $after);
+		}
+
+		return $count;
 	}
 
 	/**
