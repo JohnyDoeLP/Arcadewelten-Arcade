@@ -93,11 +93,19 @@ class stats
 	 */
 	protected function summary($user_id)
 	{
-		$sql = 'SELECT COUNT(*) AS games_played, SUM(s.score_plays) AS rounds,
-				MIN(s.score_time) AS first_time, MAX(s.score_time) AS last_time
-			FROM ' . $this->scores_table . ' s
-			INNER JOIN ' . $this->games_table . ' g ON g.game_id = s.game_id AND g.game_active = 1
-			WHERE s.user_id = ' . (int) $user_id;
+		$sql = $this->db->sql_build_query('SELECT', [
+			'SELECT'	=> 'COUNT(*) AS games_played, SUM(s.score_plays) AS rounds,
+				MIN(s.score_time) AS first_time, MAX(s.score_time) AS last_time',
+			'FROM'		=> [$this->scores_table => 's'],
+			'LEFT_JOIN'	=> [
+				[
+					'FROM'	=> [$this->games_table => 'g'],
+					'ON'	=> 'g.game_id = s.game_id',
+				],
+			],
+			'WHERE'		=> 'g.game_active = 1
+				AND s.user_id = ' . (int) $user_id,
+		]);
 		$result = $this->db->sql_query($sql);
 		$row = $this->db->sql_fetchrow($result);
 		$this->db->sql_freeresult($result);
@@ -144,10 +152,18 @@ class stats
 	 */
 	protected function favorites($user_id)
 	{
-		$sql = 'SELECT COUNT(*) AS n
-			FROM ' . $this->favorites_table . ' f
-			INNER JOIN ' . $this->games_table . ' g ON g.game_id = f.game_id AND g.game_active = 1
-			WHERE f.user_id = ' . (int) $user_id;
+		$sql = $this->db->sql_build_query('SELECT', [
+			'SELECT'	=> 'COUNT(*) AS n',
+			'FROM'		=> [$this->favorites_table => 'f'],
+			'LEFT_JOIN'	=> [
+				[
+					'FROM'	=> [$this->games_table => 'g'],
+					'ON'	=> 'g.game_id = f.game_id',
+				],
+			],
+			'WHERE'		=> 'g.game_active = 1
+				AND f.user_id = ' . (int) $user_id,
+		]);
 		$result = $this->db->sql_query($sql);
 		$n = (int) $this->db->sql_fetchfield('n');
 		$this->db->sql_freeresult($result);
@@ -157,11 +173,19 @@ class stats
 
 	protected function top_games($user_id)
 	{
-		$sql = 'SELECT s.game_id, s.score_plays, g.game_name, g.cat_id
-			FROM ' . $this->scores_table . ' s
-			INNER JOIN ' . $this->games_table . ' g ON g.game_id = s.game_id AND g.game_active = 1
-			WHERE s.user_id = ' . (int) $user_id . '
-			ORDER BY s.score_plays DESC, g.game_name ASC';
+		$sql = $this->db->sql_build_query('SELECT', [
+			'SELECT'	=> 's.game_id, s.score_plays, g.game_name, g.cat_id',
+			'FROM'		=> [$this->scores_table => 's'],
+			'LEFT_JOIN'	=> [
+				[
+					'FROM'	=> [$this->games_table => 'g'],
+					'ON'	=> 'g.game_id = s.game_id',
+				],
+			],
+			'WHERE'		=> 'g.game_active = 1
+				AND s.user_id = ' . (int) $user_id,
+			'ORDER_BY'	=> 's.score_plays DESC, g.game_name ASC',
+		]);
 		$result = $this->db->sql_query_limit($sql, self::MAX_GAMES);
 		$rows = $this->db->sql_fetchrowset($result);
 		$this->db->sql_freeresult($result);
@@ -192,11 +216,19 @@ class stats
 			return [];
 		}
 
-		$sql = 'SELECT s.game_id, s.score, s.score_time, g.game_name, g.cat_id
-			FROM ' . $this->scores_table . ' s
-			INNER JOIN ' . $this->games_table . ' g ON g.game_id = s.game_id AND g.game_active = 1
-			WHERE s.user_id = ' . (int) $user_id . '
-				AND ' . $this->db->sql_in_set('s.game_id', array_map('intval', array_keys($mine)));
+		$sql = $this->db->sql_build_query('SELECT', [
+			'SELECT'	=> 's.game_id, s.score, s.score_time, g.game_name, g.cat_id',
+			'FROM'		=> [$this->scores_table => 's'],
+			'LEFT_JOIN'	=> [
+				[
+					'FROM'	=> [$this->games_table => 'g'],
+					'ON'	=> 'g.game_id = s.game_id',
+				],
+			],
+			'WHERE'		=> 'g.game_active = 1
+				AND s.user_id = ' . (int) $user_id . '
+				AND ' . $this->db->sql_in_set('s.game_id', array_map('intval', array_keys($mine))),
+		]);
 		$result = $this->db->sql_query($sql);
 		$rows = [];
 		while ($row = $this->db->sql_fetchrow($result))
@@ -287,7 +319,11 @@ class stats
 					continue;
 				}
 
-				$place = (int) $row['place'];
+				// The overall ranking of a tournament carries rank, not place:
+				// place is the standing within one game, rank the standing over
+				// all of them. Reading the wrong one left every tournament a
+				// member had won uncounted.
+				$place = (int) $row['rank'];
 
 				if ($place === 1)
 				{

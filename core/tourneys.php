@@ -123,12 +123,25 @@ class tourneys
 	 */
 	public function get_games($tourney_id)
 	{
-		$sql = 'SELECT g.*, c.cat_name, c.cat_password
-			FROM ' . $this->tourney_games_table . ' tg
-			JOIN ' . $this->games_table . ' g ON g.game_id = tg.game_id
-			LEFT JOIN ' . $this->cats_table . ' c ON c.cat_id = g.cat_id
-			WHERE tg.tourney_id = ' . (int) $tourney_id . '
-			ORDER BY g.game_name ASC';
+		// The game is joined the open way, so a game that has been deleted
+		// since has to be kept out here - it is no game to play any more.
+		$sql = $this->db->sql_build_query('SELECT', [
+			'SELECT'	=> 'g.*, c.cat_name, c.cat_password',
+			'FROM'		=> [$this->tourney_games_table => 'tg'],
+			'LEFT_JOIN'	=> [
+				[
+					'FROM'	=> [$this->games_table => 'g'],
+					'ON'	=> 'g.game_id = tg.game_id',
+				],
+				[
+					'FROM'	=> [$this->cats_table => 'c'],
+					'ON'	=> 'c.cat_id = g.cat_id',
+				],
+			],
+			'WHERE'		=> 'g.game_id IS NOT NULL
+				AND tg.tourney_id = ' . (int) $tourney_id,
+			'ORDER_BY'	=> 'g.game_name ASC',
+		]);
 		$result = $this->db->sql_query($sql);
 		$games = [];
 		while ($row = $this->db->sql_fetchrow($result))
@@ -158,13 +171,20 @@ class tourneys
 	 */
 	public function active_for_game($game_id)
 	{
-		$sql = 'SELECT t.*
-			FROM ' . $this->tourneys_table . ' t
-			JOIN ' . $this->tourney_games_table . ' tg ON tg.tourney_id = t.tourney_id
-			WHERE tg.game_id = ' . (int) $game_id . '
+		$sql = $this->db->sql_build_query('SELECT', [
+			'SELECT'	=> 't.*',
+			'FROM'		=> [$this->tourneys_table => 't'],
+			'LEFT_JOIN'	=> [
+				[
+					'FROM'	=> [$this->tourney_games_table => 'tg'],
+					'ON'	=> 'tg.tourney_id = t.tourney_id',
+				],
+			],
+			'WHERE'		=> 'tg.game_id = ' . (int) $game_id . '
 				AND t.tourney_finished = 0
-				AND t.tourney_end > ' . time() . '
-			ORDER BY t.tourney_start ASC';
+				AND t.tourney_end > ' . time(),
+			'ORDER_BY'	=> 't.tourney_start ASC',
+		]);
 		$result = $this->db->sql_query($sql);
 		$rows = $this->db->sql_fetchrowset($result);
 		$this->db->sql_freeresult($result);
@@ -215,12 +235,23 @@ class tourneys
 			return ['games' => [], 'overall' => []];
 		}
 
-		$sql = 'SELECT s.game_id, s.user_id, s.score, s.score_time, s.score_plays, u.username, u.user_colour
-			FROM ' . $this->tourney_scores_table . ' s
-			JOIN ' . USERS_TABLE . ' u ON u.user_id = s.user_id
-			WHERE s.tourney_id = ' . (int) $tourney['tourney_id'] . '
+		// The member is joined the open way, so a result left behind by an
+		// account that is gone has to be kept out here - there is no name to
+		// put in the standings.
+		$sql = $this->db->sql_build_query('SELECT', [
+			'SELECT'	=> 's.game_id, s.user_id, s.score, s.score_time, s.score_plays, u.username, u.user_colour',
+			'FROM'		=> [$this->tourney_scores_table => 's'],
+			'LEFT_JOIN'	=> [
+				[
+					'FROM'	=> [USERS_TABLE => 'u'],
+					'ON'	=> 'u.user_id = s.user_id',
+				],
+			],
+			'WHERE'		=> 'u.user_id IS NOT NULL
+				AND s.tourney_id = ' . (int) $tourney['tourney_id'] . '
 				AND s.score > 0
-				AND ' . $this->db->sql_in_set('s.game_id', array_keys($games));
+				AND ' . $this->db->sql_in_set('s.game_id', array_keys($games)),
+		]);
 		$result = $this->db->sql_query($sql);
 		while ($row = $this->db->sql_fetchrow($result))
 		{
@@ -327,13 +358,20 @@ class tourneys
 		}
 		$low = (int) $game['game_scoretype'] === games::SCORE_LOW;
 
-		$sql = 'SELECT t.tourney_id
-			FROM ' . $this->tourneys_table . ' t
-			JOIN ' . $this->tourney_games_table . ' tg ON tg.tourney_id = t.tourney_id
-			WHERE tg.game_id = ' . (int) $game['game_id'] . '
+		$sql = $this->db->sql_build_query('SELECT', [
+			'SELECT'	=> 't.tourney_id',
+			'FROM'		=> [$this->tourneys_table => 't'],
+			'LEFT_JOIN'	=> [
+				[
+					'FROM'	=> [$this->tourney_games_table => 'tg'],
+					'ON'	=> 'tg.tourney_id = t.tourney_id',
+				],
+			],
+			'WHERE'		=> 'tg.game_id = ' . (int) $game['game_id'] . '
 				AND t.tourney_finished = 0
 				AND t.tourney_start <= ' . (int) $time . '
-				AND t.tourney_end > ' . (int) $time;
+				AND t.tourney_end > ' . (int) $time,
+		]);
 		$result = $this->db->sql_query($sql);
 		$ids = [];
 		while ($row = $this->db->sql_fetchrow($result))

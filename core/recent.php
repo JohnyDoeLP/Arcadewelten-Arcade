@@ -92,13 +92,23 @@ class recent
 	 */
 	public function get($user_id, $limit = 6)
 	{
-		$sql = 'SELECT g.*, c.cat_password, r.play_time
-			FROM ' . $this->recent_table . ' r
-			JOIN ' . $this->games_table . ' g ON g.game_id = r.game_id
-			LEFT JOIN ' . $this->cats_table . ' c ON c.cat_id = g.cat_id
-			WHERE r.user_id = ' . (int) $user_id . '
-				AND g.game_active = 1
-			ORDER BY r.play_time DESC, r.game_id DESC';
+		$sql = $this->db->sql_build_query('SELECT', [
+			'SELECT'	=> 'g.*, c.cat_password, r.play_time',
+			'FROM'		=> [$this->recent_table => 'r'],
+			'LEFT_JOIN'	=> [
+				[
+					'FROM'	=> [$this->games_table => 'g'],
+					'ON'	=> 'g.game_id = r.game_id',
+				],
+				[
+					'FROM'	=> [$this->cats_table => 'c'],
+					'ON'	=> 'c.cat_id = g.cat_id',
+				],
+			],
+			'WHERE'		=> 'r.user_id = ' . (int) $user_id . '
+				AND g.game_active = 1',
+			'ORDER_BY'	=> 'r.play_time DESC, r.game_id DESC',
+		]);
 		$result = $this->db->sql_query_limit($sql, (int) $limit);
 		$rows = $this->db->sql_fetchrowset($result);
 		$this->db->sql_freeresult($result);

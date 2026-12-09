@@ -54,11 +54,21 @@ class reports
 	 */
 	public function get_all()
 	{
-		$sql = 'SELECT r.*, g.game_name, u.username, u.user_colour
-			FROM ' . $this->reports_table . ' r
-			LEFT JOIN ' . $this->games_table . ' g ON g.game_id = r.game_id
-			LEFT JOIN ' . USERS_TABLE . ' u ON u.user_id = r.user_id
-			ORDER BY r.report_time DESC';
+		$sql = $this->db->sql_build_query('SELECT', [
+			'SELECT'	=> 'r.*, g.game_name, u.username, u.user_colour',
+			'FROM'		=> [$this->reports_table => 'r'],
+			'LEFT_JOIN'	=> [
+				[
+					'FROM'	=> [$this->games_table => 'g'],
+					'ON'	=> 'g.game_id = r.game_id',
+				],
+				[
+					'FROM'	=> [USERS_TABLE => 'u'],
+					'ON'	=> 'u.user_id = r.user_id',
+				],
+			],
+			'ORDER_BY'	=> 'r.report_time DESC',
+		]);
 		$result = $this->db->sql_query($sql);
 		$rows = $this->db->sql_fetchrowset($result);
 		$this->db->sql_freeresult($result);

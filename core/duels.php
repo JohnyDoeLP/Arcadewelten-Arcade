@@ -69,20 +69,45 @@ class duels
 	 * Reading
 	 * ------------------------------------------------------------- */
 
-	protected function select()
+	/**
+	 * The part every duel query has in common: what is read and which tables
+	 * it is read from. Each query adds its own condition to this.
+	 *
+	 * The game is joined the open way, so every condition below keeps a duel
+	 * whose game is gone out again - which is what the arcade wants anyway.
+	 *
+	 * @return array the parts for sql_build_query
+	 */
+	protected function select_parts()
 	{
-		return 'SELECT d.*, g.game_name, g.game_scoretype, g.cat_id, g.game_image, g.game_dir,
+		return [
+			'SELECT'	=> 'd.*, g.game_name, g.game_scoretype, g.cat_id, g.game_image, g.game_dir,
 				uc.username AS challenger_name, uc.user_colour AS challenger_colour,
-				uo.username AS opponent_name, uo.user_colour AS opponent_colour
-			FROM ' . $this->duels_table . ' d
-			JOIN ' . $this->games_table . ' g ON g.game_id = d.game_id
-			LEFT JOIN ' . USERS_TABLE . ' uc ON uc.user_id = d.challenger_id
-			LEFT JOIN ' . USERS_TABLE . ' uo ON uo.user_id = d.opponent_id';
+				uo.username AS opponent_name, uo.user_colour AS opponent_colour',
+			'FROM'		=> [$this->duels_table => 'd'],
+			'LEFT_JOIN'	=> [
+				[
+					'FROM'	=> [$this->games_table => 'g'],
+					'ON'	=> 'g.game_id = d.game_id',
+				],
+				[
+					'FROM'	=> [USERS_TABLE => 'uc'],
+					'ON'	=> 'uc.user_id = d.challenger_id',
+				],
+				[
+					'FROM'	=> [USERS_TABLE => 'uo'],
+					'ON'	=> 'uo.user_id = d.opponent_id',
+				],
+			],
+		];
 	}
 
 	public function get($duel_id)
 	{
-		$result = $this->db->sql_query($this->select() . ' WHERE d.duel_id = ' . (int) $duel_id);
+		$result = $this->db->sql_query($this->db->sql_build_query('SELECT', $this->select_parts() + [
+			'WHERE'	=> 'g.game_id IS NOT NULL
+				AND d.duel_id = ' . (int) $duel_id,
+		]));
 		$row = $this->db->sql_fetchrow($result);
 		$this->db->sql_freeresult($result);
 
@@ -95,10 +120,12 @@ class duels
 	public function for_user($user_id, $finished_limit = 20)
 	{
 		$user_id = (int) $user_id;
-		$open = $this->db->sql_query($this->select() . '
-			WHERE d.duel_status = ' . self::OPEN . '
-				AND (d.opponent_id = ' . (int) $user_id . ' OR d.challenger_id = ' . (int) $user_id . ')
-			ORDER BY d.deadline ASC');
+		$open = $this->db->sql_query($this->db->sql_build_query('SELECT', $this->select_parts() + [
+			'WHERE'		=> 'g.game_id IS NOT NULL
+				AND d.duel_status = ' . self::OPEN . '
+				AND (d.opponent_id = ' . (int) $user_id . ' OR d.challenger_id = ' . (int) $user_id . ')',
+			'ORDER_BY'	=> 'd.deadline ASC',
+		]));
 		$rows = $this->db->sql_fetchrowset($open);
 		$this->db->sql_freeresult($open);
 
@@ -108,10 +135,12 @@ class duels
 			$lists[(int) $row['opponent_id'] === $user_id ? 'incoming' : 'outgoing'][] = $row;
 		}
 
-		$result = $this->db->sql_query_limit($this->select() . '
-			WHERE d.duel_status <> ' . self::OPEN . '
-				AND (d.opponent_id = ' . (int) $user_id . ' OR d.challenger_id = ' . (int) $user_id . ')
-			ORDER BY d.end_time DESC', (int) $finished_limit);
+		$result = $this->db->sql_query_limit($this->db->sql_build_query('SELECT', $this->select_parts() + [
+			'WHERE'		=> 'g.game_id IS NOT NULL
+				AND d.duel_status <> ' . self::OPEN . '
+				AND (d.opponent_id = ' . (int) $user_id . ' OR d.challenger_id = ' . (int) $user_id . ')',
+			'ORDER_BY'	=> 'd.end_time DESC',
+		]), (int) $finished_limit);
 		$lists['finished'] = $this->db->sql_fetchrowset($result);
 		$this->db->sql_freeresult($result);
 
@@ -136,12 +165,14 @@ class duels
 	 */
 	public function incoming_for_game($user_id, $game_id)
 	{
-		$result = $this->db->sql_query($this->select() . '
-			WHERE d.opponent_id = ' . (int) $user_id . '
+		$result = $this->db->sql_query($this->db->sql_build_query('SELECT', $this->select_parts() + [
+			'WHERE'		=> 'g.game_id IS NOT NULL
+				AND d.opponent_id = ' . (int) $user_id . '
 				AND d.game_id = ' . (int) $game_id . '
 				AND d.duel_status = ' . self::OPEN . '
-				AND d.deadline >= ' . time() . '
-			ORDER BY d.deadline ASC');
+				AND d.deadline >= ' . time(),
+			'ORDER_BY'	=> 'd.deadline ASC',
+		]));
 		$rows = $this->db->sql_fetchrowset($result);
 		$this->db->sql_freeresult($result);
 

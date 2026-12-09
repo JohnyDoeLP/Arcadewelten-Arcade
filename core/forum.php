@@ -130,13 +130,20 @@ class forum
 			return 0;
 		}
 
-		$sql = 'SELECT g.*, c.cat_name, c.cat_news_forum
-			FROM ' . $this->games->games_table() . ' g
-			LEFT JOIN ' . $this->games->cats_table() . ' c ON c.cat_id = g.cat_id
-			WHERE ' . $this->db->sql_in_set('g.game_id', array_map('intval', $game_ids)) . '
+		$sql = $this->db->sql_build_query('SELECT', [
+			'SELECT'	=> 'g.*, c.cat_name, c.cat_news_forum',
+			'FROM'		=> [$this->games->games_table() => 'g'],
+			'LEFT_JOIN'	=> [
+				[
+					'FROM'	=> [$this->games->cats_table() => 'c'],
+					'ON'	=> 'c.cat_id = g.cat_id',
+				],
+			],
+			'WHERE'		=> $this->db->sql_in_set('g.game_id', array_map('intval', $game_ids)) . '
 				AND g.game_active = 1
-				AND g.game_topic_id = 0
-			ORDER BY g.game_name ASC';
+				AND g.game_topic_id = 0',
+			'ORDER_BY'	=> 'g.game_name ASC',
+		]);
 		$result = $this->db->sql_query($sql);
 		$by_forum = [];
 		while ($row = $this->db->sql_fetchrow($result))
@@ -571,6 +578,9 @@ class forum
 			'enable_urls'			=> true,
 			'enable_sig'			=> false,
 			'message'				=> $message,
+			// phpBB's own field for a post: it holds the checksum of the text
+			// so an accidental double post can be spotted. Nothing to do with
+			// security, and the name is phpBB's, not ours.
 			'message_md5'			=> md5($message),
 			'bbcode_bitfield'		=> $bitfield,
 			'bbcode_uid'			=> $uid,

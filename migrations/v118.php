@@ -70,10 +70,20 @@ class v118 extends \phpbb\db\migration\migration
 		$games = $this->table_prefix . 'aw_arcade_games';
 		$scores = $this->table_prefix . 'aw_arcade_scores';
 
-		$result = $this->db->sql_query('SELECT g.game_id, g.game_scoretype, MAX(s.score) AS hi, MIN(s.score) AS lo
-			FROM ' . $games . ' g
-			JOIN ' . $scores . ' s ON s.game_id = g.game_id
-			GROUP BY g.game_id, g.game_scoretype');
+		// The scores are joined the open way, and a game nobody has played is
+		// kept out by the condition below: it has no record to write down.
+		$result = $this->db->sql_query($this->db->sql_build_query('SELECT', [
+			'SELECT'	=> 'g.game_id, g.game_scoretype, MAX(s.score) AS hi, MIN(s.score) AS lo',
+			'FROM'		=> [$games => 'g'],
+			'LEFT_JOIN'	=> [
+				[
+					'FROM'	=> [$scores => 's'],
+					'ON'	=> 's.game_id = g.game_id',
+				],
+			],
+			'WHERE'		=> 's.game_id IS NOT NULL',
+			'GROUP_BY'	=> 'g.game_id, g.game_scoretype',
+		]));
 
 		while ($row = $this->db->sql_fetchrow($result))
 		{

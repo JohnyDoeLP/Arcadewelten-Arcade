@@ -179,11 +179,21 @@ class scores
 
 	public function get_flagged()
 	{
-		$sql = 'SELECT f.*, g.game_name, g.game_scoretype, g.game_id, u.username, u.user_colour
-			FROM ' . $this->flagged_table . ' f
-			LEFT JOIN ' . $this->games_table . ' g ON g.game_id = f.game_id
-			LEFT JOIN ' . USERS_TABLE . ' u ON u.user_id = f.user_id
-			ORDER BY f.flag_time DESC';
+		$sql = $this->db->sql_build_query('SELECT', [
+			'SELECT'	=> 'f.*, g.game_name, g.game_scoretype, g.game_id, u.username, u.user_colour',
+			'FROM'		=> [$this->flagged_table => 'f'],
+			'LEFT_JOIN'	=> [
+				[
+					'FROM'	=> [$this->games_table => 'g'],
+					'ON'	=> 'g.game_id = f.game_id',
+				],
+				[
+					'FROM'	=> [USERS_TABLE => 'u'],
+					'ON'	=> 'u.user_id = f.user_id',
+				],
+			],
+			'ORDER_BY'	=> 'f.flag_time DESC',
+		]);
 		$result = $this->db->sql_query_limit($sql, 500);
 		$rows = $this->db->sql_fetchrowset($result);
 		$this->db->sql_freeresult($result);
@@ -408,11 +418,18 @@ class scores
 	{
 		$order = ((int) $game['game_scoretype'] === games::SCORE_LOW) ? 'ASC' : 'DESC';
 
-		$sql = 'SELECT s.*, u.username, u.user_colour
-			FROM ' . $this->scores_table . ' s
-			LEFT JOIN ' . USERS_TABLE . ' u ON u.user_id = s.user_id
-			WHERE s.game_id = ' . (int) $game['game_id'] . '
-			ORDER BY s.score ' . $order . ', s.score_time ASC';
+		$sql = $this->db->sql_build_query('SELECT', [
+			'SELECT'	=> 's.*, u.username, u.user_colour',
+			'FROM'		=> [$this->scores_table => 's'],
+			'LEFT_JOIN'	=> [
+				[
+					'FROM'	=> [USERS_TABLE => 'u'],
+					'ON'	=> 'u.user_id = s.user_id',
+				],
+			],
+			'WHERE'		=> 's.game_id = ' . (int) $game['game_id'],
+			'ORDER_BY'	=> 's.score ' . $order . ', s.score_time ASC',
+		]);
 		$result = $this->db->sql_query_limit($sql, (int) $limit, (int) $start);
 		$rows = $this->db->sql_fetchrowset($result);
 		$this->db->sql_freeresult($result);
@@ -475,10 +492,17 @@ class scores
 			$types[(int) $g['game_id']] = (int) $g['game_scoretype'];
 		}
 
-		$sql = 'SELECT s.game_id, s.user_id, s.score, s.score_time, u.username, u.user_colour
-			FROM ' . $this->scores_table . ' s
-			LEFT JOIN ' . USERS_TABLE . ' u ON u.user_id = s.user_id
-			WHERE ' . $this->db->sql_in_set('s.game_id', array_keys($types));
+		$sql = $this->db->sql_build_query('SELECT', [
+			'SELECT'	=> 's.game_id, s.user_id, s.score, s.score_time, u.username, u.user_colour',
+			'FROM'		=> [$this->scores_table => 's'],
+			'LEFT_JOIN'	=> [
+				[
+					'FROM'	=> [USERS_TABLE => 'u'],
+					'ON'	=> 'u.user_id = s.user_id',
+				],
+			],
+			'WHERE'		=> $this->db->sql_in_set('s.game_id', array_keys($types)),
+		]);
 		$result = $this->db->sql_query($sql);
 
 		$champions = [];
@@ -582,10 +606,17 @@ class scores
 			$types[(int) $g['game_id']] = (int) $g['game_scoretype'];
 		}
 
-		$sql = 'SELECT s.game_id, s.user_id, s.score, s.score_time, u.username, u.user_colour
-			FROM ' . $this->scores_table . ' s
-			LEFT JOIN ' . USERS_TABLE . ' u ON u.user_id = s.user_id
-			WHERE ' . $this->db->sql_in_set('s.game_id', array_keys($types));
+		$sql = $this->db->sql_build_query('SELECT', [
+			'SELECT'	=> 's.game_id, s.user_id, s.score, s.score_time, u.username, u.user_colour',
+			'FROM'		=> [$this->scores_table => 's'],
+			'LEFT_JOIN'	=> [
+				[
+					'FROM'	=> [USERS_TABLE => 'u'],
+					'ON'	=> 'u.user_id = s.user_id',
+				],
+			],
+			'WHERE'		=> $this->db->sql_in_set('s.game_id', array_keys($types)),
+		]);
 		$result = $this->db->sql_query($sql);
 
 		$by_game = [];
@@ -623,12 +654,29 @@ class scores
 			return $champions;
 		}
 
-		$sql = 'SELECT s.game_id, s.user_id, s.score, s.score_time, u.username, u.user_colour, g.game_name, g.game_scoretype, g.cat_id,
-				CASE WHEN c.cat_password IS NULL OR c.cat_password = \'\' THEN 0 ELSE 1 END AS cat_protected
-			FROM ' . $this->scores_table . ' s
-			INNER JOIN ' . $this->games_table . ' g ON g.game_id = s.game_id AND g.game_active = 1
-			LEFT JOIN ' . $this->cats_table . ' c ON c.cat_id = g.cat_id
-			LEFT JOIN ' . USERS_TABLE . ' u ON u.user_id = s.user_id';
+		// The game is joined the open way and the active ones are kept by the
+		// condition below: a score whose game is gone has no game_active to
+		// match, so it drops out all the same.
+		$sql = $this->db->sql_build_query('SELECT', [
+			'SELECT'	=> 's.game_id, s.user_id, s.score, s.score_time, u.username, u.user_colour, g.game_name, g.game_scoretype, g.cat_id,
+				CASE WHEN c.cat_password IS NULL OR c.cat_password = \'\' THEN 0 ELSE 1 END AS cat_protected',
+			'FROM'		=> [$this->scores_table => 's'],
+			'LEFT_JOIN'	=> [
+				[
+					'FROM'	=> [$this->games_table => 'g'],
+					'ON'	=> 'g.game_id = s.game_id',
+				],
+				[
+					'FROM'	=> [$this->cats_table => 'c'],
+					'ON'	=> 'c.cat_id = g.cat_id',
+				],
+				[
+					'FROM'	=> [USERS_TABLE => 'u'],
+					'ON'	=> 'u.user_id = s.user_id',
+				],
+			],
+			'WHERE'		=> 'g.game_active = 1',
+		]);
 		$result = $this->db->sql_query($sql);
 
 		$champions = [];
@@ -717,9 +765,17 @@ class scores
 			return $podium;
 		}
 
-		$sql = 'SELECT s.game_id, s.user_id, s.score, s.score_time, g.game_scoretype
-			FROM ' . $this->scores_table . ' s
-			INNER JOIN ' . $this->games_table . ' g ON g.game_id = s.game_id AND g.game_active = 1';
+		$sql = $this->db->sql_build_query('SELECT', [
+			'SELECT'	=> 's.game_id, s.user_id, s.score, s.score_time, g.game_scoretype',
+			'FROM'		=> [$this->scores_table => 's'],
+			'LEFT_JOIN'	=> [
+				[
+					'FROM'	=> [$this->games_table => 'g'],
+					'ON'	=> 'g.game_id = s.game_id',
+				],
+			],
+			'WHERE'		=> 'g.game_active = 1',
+		]);
 		$result = $this->db->sql_query($sql);
 		$by_game = [];
 		while ($row = $this->db->sql_fetchrow($result))

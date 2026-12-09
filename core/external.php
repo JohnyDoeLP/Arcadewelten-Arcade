@@ -64,6 +64,10 @@ class external
 			return $work();
 		}
 
+		// A short, even name for a set of paths and numbers, so the result of a
+		// check can be found again. Nothing secret goes in and nothing is
+		// guarded by it; any other way of shortening would do as well.
+		//
 		// The arcade version is part of the key, so improved checks never use old results.
 		$key = '_aw_arcade_' . $kind . '_' . sha1($path . '|' . $this->config['aw_arcade_version'] . '|' . self::CHECK_VERSION . '|' . $this->fingerprint($path));
 		$value = $this->cache->get($key);
@@ -98,6 +102,9 @@ class external
 			}
 		}
 
+		// The same again: one short name for the state of a folder, so a check
+		// can tell that nothing has changed since the last one. No secret, no
+		// guard - only a way of comparing a list of files in one go.
 		return sha1(implode('|', $parts));
 	}
 

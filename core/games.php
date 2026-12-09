@@ -175,11 +175,17 @@ class games
 
 	public function get_game($game_id, $only_active = true)
 	{
-		$sql = 'SELECT g.*, c.cat_name, c.cat_password, c.cat_online_hide, c.cat_cost, c.cat_reward_play, c.cat_reward_1, c.cat_reward_2, c.cat_reward_3, c.cat_jackpot
-			FROM ' . $this->games_table . ' g
-			LEFT JOIN ' . $this->cats_table . ' c ON c.cat_id = g.cat_id
-			WHERE g.game_id = ' . (int) $game_id .
-			($only_active ? ' AND g.game_active = 1' : '');
+		$sql = $this->db->sql_build_query('SELECT', [
+			'SELECT'	=> 'g.*, c.cat_name, c.cat_password, c.cat_online_hide, c.cat_cost, c.cat_reward_play, c.cat_reward_1, c.cat_reward_2, c.cat_reward_3, c.cat_jackpot',
+			'FROM'		=> [$this->games_table => 'g'],
+			'LEFT_JOIN'	=> [
+				[
+					'FROM'	=> [$this->cats_table => 'c'],
+					'ON'	=> 'c.cat_id = g.cat_id',
+				],
+			],
+			'WHERE'		=> 'g.game_id = ' . (int) $game_id . ($only_active ? ' AND g.game_active = 1' : ''),
+		]);
 		$result = $this->db->sql_query($sql);
 		$row = $this->db->sql_fetchrow($result);
 		$this->db->sql_freeresult($result);
@@ -272,11 +278,18 @@ class games
 
 	public function list_games($cat_id = 0, $start = 0, $limit = 30, $only_active = true, $search = '', array $exclude_cats = [], $sort = 'name')
 	{
-		$sql = 'SELECT g.*, c.cat_name, c.cat_password, c.cat_cost, c.cat_reward_play, c.cat_reward_1, c.cat_reward_2, c.cat_reward_3, c.cat_jackpot
-			FROM ' . $this->games_table . ' g
-			LEFT JOIN ' . $this->cats_table . ' c ON c.cat_id = g.cat_id
-			WHERE ' . $this->where($cat_id, $only_active, $search, $exclude_cats) . '
-			ORDER BY ' . (isset(self::SORTS[$sort]) ? self::SORTS[$sort] : self::SORTS['name']);
+		$sql = $this->db->sql_build_query('SELECT', [
+			'SELECT'	=> 'g.*, c.cat_name, c.cat_password, c.cat_cost, c.cat_reward_play, c.cat_reward_1, c.cat_reward_2, c.cat_reward_3, c.cat_jackpot',
+			'FROM'		=> [$this->games_table => 'g'],
+			'LEFT_JOIN'	=> [
+				[
+					'FROM'	=> [$this->cats_table => 'c'],
+					'ON'	=> 'c.cat_id = g.cat_id',
+				],
+			],
+			'WHERE'		=> $this->where($cat_id, $only_active, $search, $exclude_cats),
+			'ORDER_BY'	=> isset(self::SORTS[$sort]) ? self::SORTS[$sort] : self::SORTS['name'],
+		]);
 		$result = $this->db->sql_query_limit($sql, (int) $limit, (int) $start);
 		$rows = $this->db->sql_fetchrowset($result);
 		$this->db->sql_freeresult($result);
