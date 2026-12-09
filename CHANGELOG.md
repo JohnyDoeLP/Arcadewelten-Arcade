@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0-RC3 (not released yet)
+
+- **Fix: the badge in a post showed the same number twice.** A record is a first place in a game, and a gold medal is a member's own first place - the two are counted from the same thing, so beside the cup the gold said nothing of its own: a member holding eleven records stood there behind "11 · 🥇 11". The badge now shows the cup for the records and, beside it, only second and third places, each of which adds something. 0.41.0 set out to end the confusion between records and medals and built a new one in its place; this is that one. The profile page is unchanged, where all three stand with the word medal and the full count beside them
+- A badge standing there for medals alone no longer says "no records" when the pointer rests on it. The medals carry their own wording
+- **The download count can be set back to zero.** It only ever counted upwards, and short of going into the database by hand there was no way to start over. The list of games now has **reset the download count** among the actions for the selected games, beside the ones that allow or forbid the download itself
+- Eight explanations that had come loose from the functions they describe are back where they belong. They had been sitting above the wrong function since 0.34.0, saying one thing over code that does another - nothing a player notices, but the first thing a reader stumbles over
+
 ## 1.0.0-RC2 (2026-12-04)
 
 - **The files a game pulls in itself now carry a version marker too.** The address of a game's main file has carried one for a while, so a browser fetches that file again after an update. What the file then pulls in – its scripts, its stylesheet, its pictures – kept the address it had before, and a browser holding the old copies had no reason to ask for them again: the player got the new main file and the old rest, which looks like a broken game and was only cured by emptying the browser's store by hand. The game's own pages and stylesheets are now read once after the files are written and every address in them that points at a file of the game gets the marker. Nothing is renamed and nothing is moved, only the address changes. This happens when a game is imported and whenever a game is uploaded or replaced as a ZIP in the ACP – which is the way to bring an updated game in. Out of reach are the addresses a game puts together while it runs, in a script or inside a SWF: those are written down nowhere the arcade could read them

@@ -87,21 +87,6 @@ class games
 	}
 
 	/**
-	 * Absolute filesystem path of the games folder.
-	 */
-	/**
-	 * Is the file missing that an IBPro v3/v32 game reads its score variable from?
-	 *
-	 * Such a game loads arcade/gamedata/<name>/<name>.txt when it starts; that
-	 * file names the variable inside the movie its score sits in. Without it the
-	 * game sends an empty score, which arrives here as zero, and nothing on the
-	 * page says why. One look at the file system answers it.
-	 *
-	 * @param string $scorevar the game's score variable, which is its folder there
-	 * @param int    $save_type
-	 * @return bool
-	 */
-	/**
 	 * One more hand-out of this game. A count, no names: which games are
 	 * wanted is worth knowing, who took them is not kept.
 	 */
@@ -112,11 +97,6 @@ class games
 			WHERE game_id = ' . (int) $game_id);
 	}
 
-	/**
-	 * Folder that holds the gamedata of a game, empty if it has none.
-	 * The files a v3 game loads at run time live here, not in the game
-	 * folder, so a check that only looks at the game folder misses them.
-	 */
 	/**
 	 * Folder a game is served from, as a web path below the board, with a
 	 * trailing slash. Usually its own folder; a game packed the way other
@@ -142,6 +122,11 @@ class games
 		return $this->root_path . $this->game_web_base($game);
 	}
 
+	/**
+	 * Folder that holds the gamedata of a game, empty if it has none.
+	 * The files a v3 game loads at run time live here, not in the game
+	 * folder, so a check that only looks at the game folder misses them.
+	 */
 	public function gamedata_fs_path($scorevar)
 	{
 		$name = basename((string) $scorevar);
@@ -156,6 +141,18 @@ class games
 		return is_dir($path) ? $path : '';
 	}
 
+	/**
+	 * Is the file missing that an IBPro v3/v32 game reads its score variable from?
+	 *
+	 * Such a game loads arcade/gamedata/<name>/<name>.txt when it starts; that
+	 * file names the variable inside the movie its score sits in. Without it the
+	 * game sends an empty score, which arrives here as zero, and nothing on the
+	 * page says why. One look at the file system answers it.
+	 *
+	 * @param string $scorevar the game's score variable, which is its folder there
+	 * @param int    $save_type
+	 * @return bool
+	 */
 	public function gamedata_missing($scorevar, $save_type)
 	{
 		if ((int) $save_type !== self::SAVE_IBPROV3 || $scorevar === '')
@@ -168,6 +165,9 @@ class games
 		return !is_file($this->root_path . 'arcade/gamedata/' . $name . '/' . $name . '.txt');
 	}
 
+	/**
+	 * Absolute filesystem path of the games folder.
+	 */
 	public function games_fs_path()
 	{
 		return $this->root_path . $this->games_path();

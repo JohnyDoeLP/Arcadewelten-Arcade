@@ -440,9 +440,6 @@ class forum
 	 * ------------------------------------------------------------- */
 
 	/**
-	 * URL of the game's topic if it exists and the current user may read it.
-	 */
-	/**
 	 * Short reply in the start topic of a running tournament: what changed.
 	 *
 	 * @param array $lines one line per change (already in board language)
@@ -506,6 +503,9 @@ class forum
 		return (bool) $this->post((int) $topic['forum_id'], 'Re: ' . $topic['topic_title'], $text, $topic_id);
 	}
 
+	/**
+	 * URL of the game's topic if it exists and the current user may read it.
+	 */
 	public function topic_url(array $game)
 	{
 		$topic_id = isset($game['game_topic_id']) ? (int) $game['game_topic_id'] : 0;

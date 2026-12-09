@@ -774,6 +774,10 @@ class main_module
 						$this->games->update_game($id, ['game_download' => 0]);
 					break;
 
+					case 'downloads_reset':
+						$this->games->update_game($id, ['game_downloads' => 0]);
+					break;
+
 					case 'new_on':
 						$this->games->update_game($id, ['game_not_new' => 0, 'game_added' => time()]);
 					break;
@@ -1334,9 +1338,6 @@ class main_module
 	}
 
 	/**
-	 * Postable forums as a select list (template block $block).
-	 */
-	/**
 	 * Set minimum play time, maximum score and point values for several games.
 	 * Empty fields stay unchanged; "-" puts a point value back to category/global.
 	 *
@@ -1405,6 +1406,9 @@ class main_module
 		return $phpbb_root_path;
 	}
 
+	/**
+	 * Postable forums as a select list (template block $block).
+	 */
 	protected function assign_forum_options($block, $selected)
 	{
 		$default = (int) $this->config['aw_arcade_news_forum'];

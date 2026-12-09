@@ -211,8 +211,17 @@ class listener implements EventSubscriberInterface
 
 	/**
 	 * Medals text like "🥇 3 · 🥈 1 · 🥉 4" (empty when switched off or none).
+	 *
+	 * Which places are wanted can be narrowed. The badge in a post asks for
+	 * second and third only: a record is a first place and a gold medal is a
+	 * first place, so beside the cup the gold would be the same number twice
+	 * and say nothing of its own.
+	 *
+	 * @param int   $user_id the member
+	 * @param array $places  which places to show
+	 * @return string
 	 */
-	protected function medals_of($user_id)
+	protected function medals_of($user_id, array $places = [1, 2, 3])
 	{
 		if (empty($this->config['aw_arcade_medals']))
 		{
@@ -234,7 +243,7 @@ class listener implements EventSubscriberInterface
 		$parts = [];
 		foreach ([1 => '🥇', 2 => '🥈', 3 => '🥉'] as $place => $icon)
 		{
-			if ($m[$place])
+			if ($m[$place] && in_array($place, $places, true))
 			{
 				$parts[] = '<span title="' . $this->language->lang('AW_ARCADE_MEDAL_' . $place, $m[$place]) . '">' . $icon . ' ' . (int) $m[$place] . '</span>';
 			}
@@ -279,7 +288,9 @@ class listener implements EventSubscriberInterface
 		$count = $this->records_of($event['poster_id']);
 
 		// With medals switched on, members with only 2nd/3rd places are shown too.
-		if (!$count && !$this->medals_of($event['poster_id']))
+		$medals = $this->medals_of($event['poster_id'], [2, 3]);
+
+		if (!$count && !$medals)
 		{
 			return;
 		}
@@ -289,8 +300,10 @@ class listener implements EventSubscriberInterface
 		// only for records, so a member with nothing but a second place no
 		// longer stands there behind a golden cup.
 		$post_row['AW_RECORDS'] = (int) $count;
-		$post_row['AW_RECORDS_TEXT'] = $this->language->lang('AW_ARCADE_RECORDS', $count);
-		$post_row['AW_MEDALS'] = $this->medals_of($event['poster_id']);
+		// Without records the wording would read "no records" over a badge that
+		// is standing there for the medals. Then the medals speak for themselves.
+		$post_row['AW_RECORDS_TEXT'] = $count ? $this->language->lang('AW_ARCADE_RECORDS', $count) : '';
+		$post_row['AW_MEDALS'] = $medals;
 		$post_row['U_AW_RECORDS'] = $this->helper->route('arcadewelten_arcade_user', ['user_id' => (int) $event['poster_id']]);
 		$event['post_row'] = $post_row;
 	}

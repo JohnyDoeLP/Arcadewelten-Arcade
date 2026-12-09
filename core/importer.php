@@ -40,11 +40,6 @@ class importer
 	}
 
 	/**
-	 * List all game folders with their parsed data and import status.
-	 *
-	 * @return array[]
-	 */
-	/**
 	 * Folder names in the games folder that look like a game and are not
 	 * installed yet, sorted by name.
 	 *
@@ -114,6 +109,11 @@ class importer
 		return $found;
 	}
 
+	/**
+	 * List all game folders with their parsed data and import status.
+	 *
+	 * @return array[]
+	 */
 	public function scan()
 	{
 		$base = $this->games->games_fs_path();

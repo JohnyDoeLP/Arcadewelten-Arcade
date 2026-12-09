@@ -791,9 +791,6 @@ class main
 	 * ------------------------------------------------------------- */
 
 	/**
-	 * List: running, planned and finished tournaments.
-	 */
-	/**
 	 * Statistics of one member.
 	 */
 	public function stats($user_id = 0)
@@ -1097,6 +1094,9 @@ class main
 		return $png;
 	}
 
+	/**
+	 * List: running, planned and finished tournaments.
+	 */
 	public function tourneys()
 	{
 		$this->check_use();
