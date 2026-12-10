@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0-RC3 (2026-12-09)
+## 1.0.0-RC3 (2026-12-10)
 
 - **Every query that reads from more than one table is now put together by phpBB itself.** Twenty-five of them in ten files, written by hand before: the arcade spelled out its own SQL, which is fine on MySQL and not necessarily anywhere else. phpBB's own builder knows what each database it supports wants to read, and it is what the extension database asks for. Nothing a player notices; the same rows come back, and the arcade now runs on SQLite as readily as on MySQL - which is how this was checked
 - **Fix: a tournament a member had won was never counted in their statistics.** The overall ranking of a tournament carries a rank, the standing within one game carries a place, and the statistics read the wrong one of the two: wins and podium places both stayed at zero, and every call left a warning in the log. A member who had won three tournaments was shown as having won none
