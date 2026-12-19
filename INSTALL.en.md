@@ -147,4 +147,6 @@ Missing a feature, or wishing for a particular game? That belongs in **Wünsche:
 
 ACP → Manage extensions → disable → **Delete data**. Then delete `ext/arcadewelten/` and, if present, `newscore.php` and `arcade.php` in the root. Your games in the `arcade/` folder are kept.
 
-**On a board running on SQLite, “Delete data” fails** with a syntax error near `2`. That is phpBB's own doing – when it removes a column it cuts the statement at the next comma, and a `DECIMAL(20,2)` column carries one inside its type – and it hits every extension that has such a column. Disabling the extension and deleting the folder works; the arcade's tables (`*_aw_arcade_*`) stay behind and can be dropped by hand. Boards on MySQL/MariaDB are not affected.
+**On a board running on SQLite, do not choose “Delete data”.** It breaks off with a syntax error near `2`, and it does so halfway through – some of the migrations have been reverted by then, the rest have not, and a second attempt gets no further. That is phpBB's own doing: when it removes a column it cuts the statement at the next comma, and a `DECIMAL(20,2)` column carries one inside its type; every extension with such a column is hit.
+
+On SQLite do this instead: **disable the extension and delete the folder `ext/arcadewelten/`.** The board runs on normally afterwards and the arcade's address simply answers 404 (purge the cache once). To remove every trace, drop the `*_aw_arcade_*` tables, the `aw_arcade_%` settings and the extension's rows in `phpbb_migrations` by hand. None of this affects boards on MySQL/MariaDB.
