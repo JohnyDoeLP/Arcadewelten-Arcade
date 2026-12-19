@@ -1,6 +1,6 @@
 # Arcadewelten Arcade for phpBB 3.3
 
-**Release candidate – the feature set is settled, what follows is tidying up. Please test on a copy of your board first. Current version: see the [latest release](https://github.com/JohnyDoeLP/Arcadewelten-Arcade/releases/latest).**
+**Release candidate – the feature set is settled and the tidying up is done; what is left before 1.0.0 is a last round of testing. Please test on a copy of your board first. Current version: see the [latest release](https://github.com/JohnyDoeLP/Arcadewelten-Arcade/releases/latest).**
 
 A self-hosted arcade for phpBB 3.3: game list with categories, highscores, tournaments, duels and a hall of fame.
 No external connections, no ads, no licence server, no play limits. Open source under the GPL-2.0.
@@ -37,15 +37,20 @@ Step-by-step installation: see `INSTALL.en.md`. Deutsche Anleitung: `README.de.m
 - Duels: members challenge each other with their record, with phpBB notifications; “New” badge for recently installed games
 - Game ratings: 1–5 stars per member and game (only after playing, changeable), average shown in the game list; game list sortable by name, rating, popularity and newest
 - Highscores per game with trophies for places 1–3, hall of fame (podium with avatars)
-- Records in the forum: next to posts, in profiles, latest records on the board index
+- Records in the forum: next to posts, in profiles, latest records on the board index and on the arcade page
+- The running season on the arcade page: since when it has run and, if an end is set, how many days are left
+- Help page for the arcade inside phpBB's own help (`app.php/help/arcade`), over 40 questions in German and English, readable by guests; blocks about parts you have switched off are left out. Can be switched off
+- Hand a game out as a ZIP (off by default): bound to a permission, and every game has to be released for it one by one. The game list counts how often each game was handed out and can set that count back to zero
 - Guests only see games you release for them; no highscores or protected categories for guests
 - Flash games via [Ruffle](https://ruffle.rs) (self-hosted, no CDN)
 - Fits light and dark styles (based on prosilver): borders and tiles take on the colours of the style; style authors can adjust the colours with CSS variables (`--aw-…` in `arcade.css`)
 - Import of existing games from a games folder (install files are parsed, never executed); the score interface is detected from the game file itself. Install files written by SMF Arcade are understood as well
 - Upload a game as a ZIP in the ACP, for boards without FTP access; only safe file types are unpacked. A game that is already installed can be updated the same way, without losing its highscores
+- An updated game arrives whole: the arcade writes a version marker into the addresses of the files a game pulls in, so a browser holding the old copies fetches the new ones instead of serving a mixture. A game copied in by FTP is noticed by the date of its main file
+- Protection for the install files: a button writes an `.htaccess` into the games folder so install files cannot be called from the address bar (Apache only)
 - Optional: [Ultimate Points](https://github.com/dmzx/Ultimate-Points-Extension) integration – cost per game, reward per round, season prizes for places 1–3, monthly season close with preview
 - Plausibility check against manipulated scores: minimum play time and maximum score; suspicious results go to a review list in the ACP
-- ACP: settings, games, categories, review list, season close, play counter reset, diagnostics log
+- ACP: settings, games, add games, categories, review list, season close, play counter reset, diagnostics log
 - GDPR friendly: only the best score, date and number of tries per member and game are stored; data of deleted members is removed
 
 ## Supported score interfaces
@@ -57,12 +62,13 @@ Step-by-step installation: see `INSTALL.en.md`. Deutsche Anleitung: `README.de.m
 | Flash | Activity Mod (`newscore.php`) – copy `contrib/root/newscore.php` into the board root |
 | HTML5 | Own interface: the game calls `parent.awArcade.submitScore(score)` |
 
-Not supported: games bound to the JV-Arcade server (`*_jvh5` HTML5 packages, `PHPBBARCADE_GAME`).
+Not supported: a Flash game whose game file calls the JV-Arcade server's own interface. The import turns it away and names that as the reason. HTML5 packages from other arcades – including the ones that give their game file with a path, the way JV Arcade writes it – are read and imported; whether such a game saves its score depends on the interface it reports through, and the four above are the ones answered here.
 
 ## Requirements
 
-- phpBB 3.3.x
+- phpBB 3.3.x (tested up to 3.3.20)
 - PHP 8.2 or newer
+- Any database phpBB supports – every query is built by phpBB itself. Tested on MySQL/MariaDB and SQLite
 - Optional: Ultimate Points extension (dmzx)
 
 ## Installation
@@ -109,6 +115,7 @@ The arcade automatically appends an “Arcade” section to the board’s privac
 
 - Flash games run through the Ruffle emulator. Older ActionScript 1/2 games (practically all classic arcade games) work very well. Ruffle now supports ActionScript 3 largely, but not completely; AS3 games with their own score transfer (e.g. made for phpBB Arcade) do not save scores here.
 - Scores of browser games can never be fully protected against manipulation. The arcade checks play sessions, the IBPro v3 checksum, a minimum play time and an optional maximum score per game.
+- **On a board running on SQLite, “Delete data” fails** with a syntax error near `2`. This is phpBB's own doing: when it removes a column it cuts the statement at the next comma, and a `DECIMAL(20,2)` column – a score, a prize, a jackpot – carries one inside its type. Every extension with such a column is hit. Disabling the extension and deleting the folder works; what stays behind are the arcade's tables, which can be dropped by hand. Boards on MySQL/MariaDB are not affected.
 - Games that send their score from inside an ActionScript function do not save scores under Ruffle without a patch. Patch them with `contrib/tools/ruffle_function_geturl_patch.py` (Python 3, keep a backup of the original). The diagnostics switch in the ACP shows `super=…` / `arguments=` for affected games.
 
 ## Support
@@ -132,4 +139,4 @@ Ruffle is licensed under MIT / Apache-2.0, see `styles/all/theme/ruffle/LICENSE_
 
 ## Category images
 
-The 22 images in `images/cats/` were made for Arcadewelten with AI assistance (ChatGPT) and are released under **CC0** – they may be used, modified and redistributed without restriction, also independently of this extension. They contain no third-party characters or trademarks.
+The 22 images in `ext/arcadewelten/arcade/images/cats/` were made for Arcadewelten with AI assistance (ChatGPT) and are released under **CC0** – they may be used, modified and redistributed without restriction, also independently of this extension. They contain no third-party characters or trademarks.

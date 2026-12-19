@@ -1,6 +1,6 @@
 # Arcadewelten Arcade für phpBB 3.3
 
-**Release Candidate – der Funktionsumfang steht, es wird nur noch geradegezogen. Vor dem Einsatz bitte an einer Kopie des Forums testen. Aktuelle Version: siehe [neuestes Release](https://github.com/JohnyDoeLP/Arcadewelten-Arcade/releases/latest).**
+**Release Candidate – der Funktionsumfang steht und das Aufräumen ist durch; vor 1.0.0 fehlt nur noch eine letzte Testrunde. Vor dem Einsatz bitte an einer Kopie des Forums testen. Aktuelle Version: siehe [neuestes Release](https://github.com/JohnyDoeLP/Arcadewelten-Arcade/releases/latest).**
 
 Selbst gehostete Spielhalle für phpBB 3.3: Spieleliste mit Kategorien, Bestenlisten, Turniere, Duelle und Ruhmeshalle.
 Keine Verbindungen nach außen, keine Werbung, kein Lizenzserver, keine Spiel-Limits. Open Source unter der GPL-2.0.
@@ -31,21 +31,26 @@ Schritt-für-Schritt-Anleitung: siehe `INSTALL.de.md`.
 - Jackpot (mit Ultimate Points, abschaltbar): ein Teil der Spielkosten wandert in einen Topf pro Spiel, wer den Allzeit-Rekord knackt, gewinnt ihn – einstellbar global, pro Kategorie und pro Spiel
 - Schutz vor Schummeln: Mindestspielzeit, Höchstpunktzahl und Ausreißer-Erkennung mit Prüfliste im ACP
 - Warnung vor Spielen, die Inhalte fremder Server laden (lokale Prüfung), mit optionalem Hinweis an die Spieler vor dem Start
-- Strenger Modus (abschaltbar): der Browser darf Spieldateien nur vom eigenen Server laden, damit auch das draußen bleibt, was ein Spiel erst beim Spielen nachladen will
+- Strenger Modus (standardmäßig aus): der Browser darf Spieldateien nur vom eigenen Server laden, damit auch das draußen bleibt, was ein Spiel erst beim Spielen nachladen will
 - Turniere: mehrere Spiele über einen Zeitraum, Gesamtwertung nach Turnierpunkten, Countdown, optionale Prämien (Ultimate Points) und Beiträge des ArcadeBots zu Start und Ende
 - Urkunden für die ersten drei Plätze am Ende einer Saison und eines Turniers: als Bild unter dem Ergebnis im Forum und auf der Statistikseite zum Herunterladen, in drei wählbaren Gestaltungen
 - Duelle: Mitglieder fordern sich mit ihrem Rekord heraus, mit phpBB-Benachrichtigungen; „Neu“-Schild für frisch installierte Spiele
 - Spiele bewerten: 1–5 Sterne pro Mitglied und Spiel (nur nach dem Spielen, änderbar), Durchschnitt in der Spieleliste; Spieleliste sortierbar nach Name, Bewertung, Beliebtheit und Neuheit
 - Bestenliste pro Spiel mit Pokalen für Platz 1–3, Ruhmeshalle (Siegertreppchen mit Avataren)
-- Rekorde im Forum: neben Beiträgen, im Profil, neueste Rekorde auf der Startseite
+- Rekorde im Forum: neben Beiträgen, im Profil, neueste Rekorde auf der Foren-Übersicht und auf der Spielhallen-Seite
+- Die laufende Saison auf der Spielhallen-Seite: seit wann sie läuft und, wenn ein Ende gesetzt ist, wie viele Tage noch bleiben
+- Hilfeseite zur Spielhalle in der Hilfe von phpBB (`app.php/help/arcade`), über 40 Fragen auf Deutsch und Englisch, auch für Gäste lesbar; Abschnitte zu abgeschalteten Teilen werden weggelassen. Abschaltbar
+- Spiel als ZIP herausgeben (standardmäßig aus): an ein Recht gebunden, und jedes Spiel muss einzeln dafür freigegeben werden. Die Spieleliste zählt, wie oft ein Spiel geholt wurde, und kann den Zähler zurücksetzen
 - Gäste sehen nur Spiele, die du für sie freigibst; keine Bestenlisten und keine geschützten Kategorien für Gäste
 - Flash-Spiele über [Ruffle](https://ruffle.rs) (selbst gehostet, kein CDN)
 - Passt sich hellen und dunklen Styles an (auf prosilver basierend): Rahmen und Kacheln übernehmen die Farben des Styles; Style-Autoren können die Farben über CSS-Variablen (`--aw-…` in `arcade.css`) anpassen
 - Import vorhandener Spiele aus einem Spiele-Ordner (Installationsdateien werden gelesen, nie ausgeführt); die Punkte-Schnittstelle wird aus der Spieldatei selbst erkannt. Auch Installationsdateien von SMF Arcade werden verstanden
 - Spiel als ZIP im ACP hochladen, für Foren ohne FTP-Zugang; entpackt werden nur unbedenkliche Dateitypen. Ein bereits installiertes Spiel lässt sich damit auch aktualisieren, ohne seine Bestenliste zu verlieren
+- Ein aktualisiertes Spiel kommt vollständig an: die Spielhalle schreibt eine Versionsmarkierung in die Adressen der Dateien, die ein Spiel selbst nachlädt – ein Browser mit den alten Kopien holt sich die neuen, statt eine Mischung auszuliefern. Ein per FTP getauschtes Spiel wird am Datum seiner Hauptdatei erkannt
+- Schutz der Installationsdateien: ein Knopf schreibt eine `.htaccess` in den Spiele-Ordner, damit Installationsdateien nicht über die Adresszeile aufgerufen werden können (nur Apache)
 - Optional: Anbindung an [Ultimate Points](https://github.com/dmzx/Ultimate-Points-Extension) – Kosten pro Spiel, Belohnung pro Runde, Saisonprämien für Platz 1–3, monatlicher Saisonabschluss mit Vorschau
 - Plausibilitätsprüfung gegen manipulierte Punkte: Mindestspielzeit und Höchstpunktzahl; verdächtige Ergebnisse landen in einer Prüfliste im ACP
-- ACP: Einstellungen, Spiele, Kategorien, Prüfliste, Saisonabschluss, Spielezähler zurücksetzen, Diagnose-Protokoll
+- ACP: Einstellungen, Spiele, Spiele hinzufügen, Kategorien, Prüfliste, Saisonabschluss, Spielezähler zurücksetzen, Diagnose-Protokoll
 - DSGVO-freundlich: gespeichert werden je Mitglied und Spiel nur beste Punktzahl, Zeitpunkt und Anzahl der Versuche; Daten gelöschter Mitglieder werden mitgelöscht; passender Abschnitt in der Datenschutzerklärung des Forums wird automatisch ergänzt
 
 ## Unterstützte Punkte-Schnittstellen
@@ -57,12 +62,13 @@ Schritt-für-Schritt-Anleitung: siehe `INSTALL.de.md`.
 | Flash | Activity Mod (`newscore.php`) – dafür `contrib/root/newscore.php` in den Forum-Root kopieren |
 | HTML5 | eigene Schnittstelle: das Spiel ruft `parent.awArcade.submitScore(punkte)` auf |
 
-Nicht unterstützt: Spiele, die an den JV-Arcade-Server gebunden sind (HTML5-Pakete `*_jvh5`, `PHPBBARCADE_GAME`).
+Nicht unterstützt: ein Flash-Spiel, dessen Spieldatei die eigene Schnittstelle des JV-Arcade-Servers aufruft. Der Import weist es ab und nennt das als Grund. HTML5-Pakete anderer Spielhallen – auch die, die ihre Spieldatei mit Pfad angeben, so wie JV Arcade sie schreibt – werden gelesen und übernommen; ob ein solches Spiel Punkte speichert, hängt an der Schnittstelle, über die es meldet, und beantwortet werden die vier oben genannten.
 
 ## Voraussetzungen
 
-- phpBB 3.3.x
+- phpBB 3.3.x (getestet bis 3.3.20)
 - PHP 8.2 oder neuer
+- jede Datenbank, die phpBB unterstützt – alle Abfragen baut phpBB selbst. Getestet mit MySQL/MariaDB und SQLite
 - optional: Erweiterung Ultimate Points (dmzx)
 
 ## Installation
@@ -109,11 +115,12 @@ Die Spielhalle hängt an die Datenschutzerklärung des Forums (`ucp.php?mode=pri
 
 - Flash-Spiele laufen über den Emulator Ruffle. Ältere Spiele (ActionScript 1/2, also praktisch alle klassischen Arcade-Spiele) laufen sehr gut. ActionScript 3 unterstützt Ruffle inzwischen weitgehend, aber noch nicht vollständig; AS3-Spiele mit eigener Punkte-Übertragung (z. B. für phpBB Arcade) speichern bei uns keine Punkte.
 - Punkte aus Browser-Spielen lassen sich nie vollständig gegen Manipulation absichern. Die Spielhalle prüft Spielsitzungen, die IBPro-v3-Prüfsumme, eine Mindestspielzeit und optional eine Höchstpunktzahl pro Spiel.
+- **Auf einem Forum mit SQLite scheitert „Daten löschen"** mit einem Syntaxfehler bei `2`. Das ist phpBB selbst: Beim Entfernen einer Spalte schneidet es die Anweisung am nächsten Komma ab, und eine `DECIMAL(20,2)`-Spalte – eine Punktzahl, eine Prämie, ein Jackpot – trägt eines in ihrem Typ. Davon ist jede Erweiterung mit einer solchen Spalte betroffen. Deaktivieren und den Ordner löschen funktioniert; zurück bleiben die Tabellen der Spielhalle, die sich von Hand löschen lassen. Foren auf MySQL/MariaDB trifft es nicht.
 - Spiele, die ihre Punkte aus einer ActionScript-Funktion heraus senden, speichern unter Ruffle ohne Patch keine Punkte. Solche Spiele mit `contrib/tools/ruffle_function_geturl_patch.py` patchen (Python 3, Original vorher sichern). Der Diagnose-Schalter im ACP zeigt bei betroffenen Spielen `super=…` / `arguments=`.
 
 ## Kategorie-Bilder
 
-Die 22 Bilder in `images/cats/` wurden für Arcadewelten mit KI-Unterstützung (ChatGPT) erstellt und stehen unter **CC0** – sie dürfen ohne Einschränkung genutzt, verändert und weitergegeben werden, auch unabhängig von dieser Erweiterung. Sie enthalten keine fremden Figuren oder Marken.
+Die 22 Bilder in `ext/arcadewelten/arcade/images/cats/` wurden für Arcadewelten mit KI-Unterstützung (ChatGPT) erstellt und stehen unter **CC0** – sie dürfen ohne Einschränkung genutzt, verändert und weitergegeben werden, auch unabhängig von dieser Erweiterung. Sie enthalten keine fremden Figuren oder Marken.
 
 ## Hilfe und Support
 

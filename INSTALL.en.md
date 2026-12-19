@@ -4,13 +4,13 @@ This guide walks you through installation, game import and setup step by step.
 Time needed: about 15 minutes plus uploading your games.
 
 > **Before you start:** back up your database (ACP → Maintenance → Backup, or phpMyAdmin).
-> This is a beta version – ideally test it on a copy of your board first.
+> This is a release candidate – ideally test it on a copy of your board first.
 
 ## 1. Check the requirements
 
-- phpBB **3.3.x** (ACP → index → “Board version”)
+- phpBB **3.3.x** (ACP → index → “Board version”), tested up to **3.3.20**
 - PHP **8.2 or newer** (ACP → index → “PHP version”)
-- FTP access to your web space
+- FTP access to your web space, for the extension itself. Games can also be uploaded as a ZIP in the ACP afterwards (step 4)
 - optional: the **Ultimate Points** extension (dmzx) if games should cost or earn points
 
 ## 2. Upload the extension
@@ -53,9 +53,11 @@ your-board/
         └── <gamename>/
 ```
 
-- Install files in the common phpBB arcade format (`$game_data = array(...)`) are understood.
+- Install files in the common phpBB arcade format (`$game_data = array(...)`) are understood, and so are the ones written by SMF Arcade and JV Arcade.
 - IBPro v3 games also need their folder in `arcade/gamedata/`.
 - Recommended permissions: folders **755**, files **644** (777 is not needed).
+
+**Without FTP:** ACP → Extensions → Arcade → **Add games** has an upload field for a single game as a ZIP. The archive holds the game folder with its install file; the arcade unpacks it into the games folder, leaving out anything that does not belong in a game (see `PACKAGING.md`). Uploading a game that is already there replaces it, with its highscores kept. For a large collection FTP stays the quicker way.
 
 ### Your own font for the certificates (only if needed)
 
@@ -93,8 +95,12 @@ ACP → Extensions → Arcade → **Settings**:
 | “Arcade: Arcadewelten Arcade” credit | appreciated, not required |
 | Diagnostics | only for troubleshooting |
 | Points (Ultimate Points) | cost, round reward, season prizes – optional |
+| Protect the install files | switch it on – they are data for the arcade and nothing has to call them from outside (Apache only) |
+| Strict mode for games | off to begin with. With it on, the browser loads a game's files only from your own server, so what a game tries to pull in while it runs stays out too. Needs Apache with mod_headers; on nginx the page shows the line for the server configuration |
+| Offer games for download | off to begin with. It also needs the permission “Can download games from the arcade” and a release per game in the game list – most arcade games are somebody else's work. Needs ZIP support in PHP |
+| Help page for the arcade | on; it sits in phpBB's own help at `app.php/help/arcade` and a button in the arcade leads to it |
 
-Per category you can set an **image** (path relative to the board, e.g. `images/arcade/puzzle.png`) and a **password**.
+Per category you can set an **image** and a **password**. The image is picked from a list: the 22 that come with the extension, plus anything you put in `images/arcade/cats/` in the board root – that folder sits outside the extension and survives every update.
 Per game you can set **minimum play time**, **maximum score** and point values.
 
 **Forum integration (ArcadeBot):** under **Settings → Forum integration** enter a bot user (e.g. “ArcadeBot”) and a news forum. New games and the season result are then posted as topics automatically; categories can have their own news forum (e.g. for 18+). Games installed earlier can be posted with the bulk action “post to the forum” in the game list.
@@ -129,7 +135,7 @@ By default the arcade automatically appends a matching section to the board’s 
 4. Install this extension (steps 2–9).
 5. Optional: copy `contrib/root/arcade.php` to the board root (next to `index.php`). Old links in posts such as `arcade.php?mode=stats&u=2` then lead to the member's records page, other old arcade links to the arcade. Only needed if many old posts still contain such links.
 
-Note: JV's own HTML5 games (`*_jvh5`) and games using the JV interface only work with the JV server and cannot be imported.
+Note: a Flash game whose game file calls JV's own interface works only with the JV server and is turned away by the import, which names that as the reason. JV's HTML5 packages are read and imported; whether such a game saves its score depends on the interface it reports through.
 
 ## Help
 
@@ -139,3 +145,5 @@ The developer answers there himself, and you don't need an account. Releases and
 ## Uninstalling
 
 ACP → Manage extensions → disable → **Delete data**. Then delete `ext/arcadewelten/` and, if present, `newscore.php` and `arcade.php` in the root. Your games in the `arcade/` folder are kept.
+
+**On a board running on SQLite, “Delete data” fails** with a syntax error near `2`. That is phpBB's own doing – when it removes a column it cuts the statement at the next comma, and a `DECIMAL(20,2)` column carries one inside its type – and it hits every extension that has such a column. Disabling the extension and deleting the folder works; the arcade's tables (`*_aw_arcade_*`) stay behind and can be dropped by hand. Boards on MySQL/MariaDB are not affected.

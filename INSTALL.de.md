@@ -4,13 +4,13 @@ Diese Anleitung führt dich Schritt für Schritt durch Installation, Spiele-Impo
 Zeitbedarf: etwa 15 Minuten plus Hochladen deiner Spiele.
 
 > **Vorher:** Sichere deine Datenbank (ACP → Wartung → Datensicherung oder phpMyAdmin).
-> Die Erweiterung ist eine Beta-Version – teste sie am besten zuerst an einer Kopie deines Forums.
+> Die Erweiterung ist ein Release Candidate – teste sie am besten zuerst an einer Kopie deines Forums.
 
 ## 1. Voraussetzungen prüfen
 
-- phpBB **3.3.x** (ACP → Startseite → „Board-Version“)
+- phpBB **3.3.x** (ACP → Startseite → „Board-Version“), getestet bis **3.3.20**
 - PHP **8.2 oder neuer** (ACP → Startseite → „PHP-Version“)
-- FTP-Zugang zu deinem Webspace
+- FTP-Zugang zu deinem Webspace, für die Erweiterung selbst. Spiele lassen sich danach auch als ZIP im ACP hochladen (Schritt 4)
 - optional: Erweiterung **Ultimate Points** (dmzx), wenn Spiele Punkte kosten bzw. bringen sollen
 
 ## 2. Erweiterung hochladen
@@ -53,9 +53,11 @@ dein-forum/
         └── <spielname>/
 ```
 
-- Die Installationsdateien im üblichen phpBB-Arcade-Format (`$game_data = array(...)`) werden verstanden.
+- Die Installationsdateien im üblichen phpBB-Arcade-Format (`$game_data = array(...)`) werden verstanden, ebenso die von SMF Arcade und JV Arcade.
 - IBPro-v3-Spiele brauchen zusätzlich ihren Ordner unter `arcade/gamedata/`.
 - Empfohlene Rechte: Ordner **755**, Dateien **644** (777 ist nicht nötig).
+
+**Ohne FTP:** Unter ACP → Erweiterungen → Spielhalle → **Spiele hinzufügen** gibt es ein Upload-Feld für ein einzelnes Spiel als ZIP. Im Archiv liegt der Spiele-Ordner mit seiner Installationsdatei; die Spielhalle entpackt ihn in den Spiele-Ordner und lässt alles weg, was nicht in ein Spiel gehört (siehe `PACKAGING.md`). Lädst du ein Spiel hoch, das es schon gibt, wird es ersetzt und die Bestenliste bleibt erhalten. Für eine große Sammlung ist FTP weiterhin der schnellere Weg.
 
 ### Eigene Schrift für die Urkunden (nur bei Bedarf)
 
@@ -93,8 +95,12 @@ ACP → Erweiterungen → Spielhalle → **Einstellungen**:
 | Hinweis „Spielhalle: Arcadewelten Arcade“ | gern an – Pflicht ist er nicht |
 | Diagnose | nur zur Fehlersuche einschalten |
 | Punkte (Ultimate Points) | Kosten, Rundenbelohnung, Saisonprämien – optional |
+| Installationsdateien schützen | einschalten – sie sind Daten für die Spielhalle, von außen muss sie niemand aufrufen (nur Apache) |
+| Strenger Modus für Spiele | anfangs aus. Eingeschaltet lädt der Browser Spieldateien nur vom eigenen Server, damit auch das draußen bleibt, was ein Spiel erst beim Spielen nachladen will. Braucht Apache mit mod_headers; bei nginx zeigt die Seite die Zeile für die Serverkonfiguration |
+| Spiele zum Herunterladen anbieten | anfangs aus. Zusätzlich nötig sind das Recht „Kann Spiele aus der Spielhalle herunterladen“ und eine Freigabe pro Spiel in der Spieleliste – die meisten Spielhallen-Spiele sind fremde Werke. Braucht ZIP-Unterstützung in PHP |
+| Hilfeseite zur Spielhalle | an; sie liegt in der Hilfe von phpBB unter `app.php/help/arcade`, ein Knopf in der Spielhalle führt hin |
 
-Pro Kategorie kannst du ein **Bild** (Pfad relativ zum Forum, z. B. `images/arcade/puzzle.png`) und ein **Passwort** setzen.
+Pro Kategorie kannst du ein **Bild** und ein **Passwort** setzen. Das Bild wählst du aus einer Liste: die 22 mitgelieferten, dazu alles, was du im Forum-Root in `images/arcade/cats/` ablegst – dieser Ordner liegt außerhalb der Erweiterung und übersteht jedes Update.
 Pro Spiel kannst du **Mindestspielzeit**, **Höchstpunktzahl** und Punkte-Werte festlegen.
 
 **Foren-Anbindung (ArcadeBot):** Unter **Einstellungen → Foren-Anbindung** trägst du einen Bot-Benutzer (z. B. „ArcadeBot“) und ein News-Forum ein. Dann werden neue Spiele und das Saisonergebnis automatisch als Themen gepostet; bei Kategorien kannst du ein eigenes News-Forum wählen (z. B. für Ü18). Bereits installierte Spiele postest du in der Spieleliste per Massenaktion „ins Forum posten“.
@@ -129,7 +135,7 @@ Ab Werk hängt die Spielhalle an die Datenschutzerklärung des Forums (`ucp.php?
 4. Diese Erweiterung installieren (Schritte 2–9).
 5. Optional: `contrib/root/arcade.php` in den Forum-Root kopieren (neben die `index.php`). Alte Links aus Beiträgen wie `arcade.php?mode=stats&u=2` führen dann zur Rekordseite des Mitglieds, andere alte Spielhallen-Links zur Spielhalle. Nur nötig, wenn noch viele alte Beiträge solche Links enthalten.
 
-Hinweis: JV-eigene HTML5-Spiele (`*_jvh5`) und Spiele mit JV-Schnittstelle funktionieren nur mit dem JV-Server und lassen sich nicht übernehmen.
+Hinweis: Ein Flash-Spiel, dessen Spieldatei die eigene Schnittstelle von JV aufruft, funktioniert nur mit dem JV-Server und wird vom Import abgewiesen, der das auch als Grund nennt. Die HTML5-Pakete von JV werden gelesen und übernommen; ob ein solches Spiel Punkte speichert, hängt an der Schnittstelle, über die es meldet.
 
 ## Hilfe
 
@@ -139,3 +145,5 @@ Dort hilft dir der Entwickler selbst; eine Anmeldung ist nicht nötig. Releases 
 ## Deinstallieren
 
 ACP → Erweiterungen verwalten → deaktivieren → **Daten löschen**. Danach `ext/arcadewelten/` und ggf. `newscore.php` und `arcade.php` im Root löschen. Deine Spiele im Ordner `arcade/` bleiben erhalten.
+
+**Auf einem Forum mit SQLite scheitert „Daten löschen“** mit einem Syntaxfehler bei `2`. Das ist phpBB selbst – beim Entfernen einer Spalte schneidet es die Anweisung am nächsten Komma ab, und eine `DECIMAL(20,2)`-Spalte trägt eines in ihrem Typ – und es trifft jede Erweiterung mit einer solchen Spalte. Deaktivieren und den Ordner löschen funktioniert; zurück bleiben die Tabellen der Spielhalle (`*_aw_arcade_*`), die sich von Hand löschen lassen. Foren auf MySQL/MariaDB trifft es nicht.
