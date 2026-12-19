@@ -122,7 +122,7 @@ The arcade automatically appends an “Arcade” section to the board’s privac
 
 Questions about the installation, problems with games, bug reports: the support forum is at
 [arcadewelten.eu](https://arcadewelten.eu/phpBB2/viewforum.php?f=59) — **Help & errors** is the place for questions,
-**Announcements & downloads** holds the releases, the game packages and the guides. Guests may post as well.
+**Announcements & downloads** holds the releases, the game packages and the guides, and **Wishes: games & features** is where what ends up on the roadmap is collected. Guests may post as well.
 
 Reporting it on [GitHub](https://github.com/JohnyDoeLP/Arcadewelten-Arcade/issues) works too, whichever you prefer.
 

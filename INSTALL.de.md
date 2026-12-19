@@ -141,6 +141,7 @@ Hinweis: Ein Flash-Spiel, dessen Spieldatei die eigene Schnittstelle von JV aufr
 
 Etwas klappt nicht? Frag im Support-Forum unter **Hilfe & Fehler**: https://arcadewelten.eu/phpBB2/viewforum.php?f=61
 Dort hilft dir der Entwickler selbst; eine Anmeldung ist nicht nötig. Releases und Spiele-Pakete findest du unter **Ankündigungen & Downloads**: https://arcadewelten.eu/phpBB2/viewforum.php?f=60
+Dir fehlt eine Funktion oder du wünschst dir ein bestimmtes Spiel? Das gehört in **Wünsche: Spiele & Funktionen** im selben Bereich – daraus wächst die Roadmap.
 
 ## Deinstallieren
 

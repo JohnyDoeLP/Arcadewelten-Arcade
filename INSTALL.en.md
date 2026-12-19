@@ -141,6 +141,7 @@ Note: a Flash game whose game file calls JV's own interface works only with the 
 
 Something not working? Ask in the support forum under **Hilfe & Fehler** (Help & errors): https://arcadewelten.eu/phpBB2/viewforum.php?f=61
 The developer answers there himself, and you don't need an account. Releases and game packages are under **Ankündigungen & Downloads**: https://arcadewelten.eu/phpBB2/viewforum.php?f=60
+Missing a feature, or wishing for a particular game? That belongs in **Wünsche: Spiele & Funktionen**, in the same section – the roadmap grows out of it.
 
 ## Uninstalling
 

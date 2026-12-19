@@ -1,7 +1,10 @@
 # Roadmap
 
 Ideas for upcoming versions of Arcadewelten Arcade, roughly in the planned order.
-Suggestions are welcome – the list grows with the community.
+Suggestions are welcome – the list grows with the community. They go in
+**Wünsche: Spiele & Funktionen** in the support forum
+(<https://arcadewelten.eu/phpBB2/viewforum.php?f=59>), where no account is
+needed, or on GitHub as an issue.
 
 ## Done
 

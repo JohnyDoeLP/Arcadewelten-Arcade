@@ -126,7 +126,7 @@ Die 22 Bilder in `ext/arcadewelten/arcade/images/cats/` wurden für Arcadewelten
 
 Fragen zur Installation, Probleme mit Spielen, Fehlermeldungen: Das Support-Forum liegt auf
 [arcadewelten.eu](https://arcadewelten.eu/phpBB2/viewforum.php?f=59) — **Hilfe & Fehler** ist die Anlaufstelle für Fragen,
-unter **Ankündigungen & Downloads** stehen die Releases, die Spiele-Pakete und die Leitfäden. Gäste dürfen dort ebenfalls schreiben.
+unter **Ankündigungen & Downloads** stehen die Releases, die Spiele-Pakete und die Leitfäden, und in **Wünsche: Spiele & Funktionen** sammelt sich, was in die Roadmap wandert. Gäste dürfen dort ebenfalls schreiben.
 
 Wer lieber auf [GitHub](https://github.com/JohnyDoeLP/Arcadewelten-Arcade/issues) meldet, kann das genauso tun.
 
