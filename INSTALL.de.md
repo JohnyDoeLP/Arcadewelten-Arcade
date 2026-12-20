@@ -4,7 +4,7 @@ Diese Anleitung führt dich Schritt für Schritt durch Installation, Spiele-Impo
 Zeitbedarf: etwa 15 Minuten plus Hochladen deiner Spiele.
 
 > **Vorher:** Sichere deine Datenbank (ACP → Wartung → Datensicherung oder phpMyAdmin).
-> Die Erweiterung ist ein Release Candidate – teste sie am besten zuerst an einer Kopie deines Forums.
+> Wie bei jeder Erweiterung: am besten zuerst an einer Kopie deines Forums ausprobieren.
 
 ## 1. Voraussetzungen prüfen
 

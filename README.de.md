@@ -1,6 +1,6 @@
 # Arcadewelten Arcade für phpBB 3.3
 
-**Release Candidate – der Funktionsumfang steht und das Aufräumen ist durch; vor 1.0.0 fehlt nur noch eine letzte Testrunde. Vor dem Einsatz bitte an einer Kopie des Forums testen. Aktuelle Version: siehe [neuestes Release](https://github.com/JohnyDoeLP/Arcadewelten-Arcade/releases/latest).**
+**Veröffentlicht – mit 1.0.0 endet die Beta. Wie bei jeder Erweiterung gilt: erst an einer Kopie des Forums ausprobieren, dann auf das laufende. Aktuelle Version: siehe [neuestes Release](https://github.com/JohnyDoeLP/Arcadewelten-Arcade/releases/latest).**
 
 Selbst gehostete Spielhalle für phpBB 3.3: Spieleliste mit Kategorien, Bestenlisten, Turniere, Duelle und Ruhmeshalle.
 Keine Verbindungen nach außen, keine Werbung, kein Lizenzserver, keine Spiel-Limits. Open Source unter der GPL-2.0.

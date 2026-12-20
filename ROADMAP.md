@@ -44,12 +44,15 @@ needed, or on GitHub as an issue.
 - 1.0.0-RC1 – the feature set frozen, and an import that looks harder before it turns a game away: the parts of a score address are looked for separately, the files beside a game are read when the game itself says nothing, and a v32game.txt is no longer overruled by a guess
 - 1.0.0-RC2 – the files a game pulls in itself carry a version marker too, so an updated game no longer arrives half new and half out of the browser's own store
 - 1.0.0-RC3 – every query over more than one table built by phpBB itself, a won tournament counted in the statistics again, the badge in a post no longer showing the same number twice, and the download count resettable
+- 1.0.0 – the end of the beta: the documentation brought up to the state of the arcade, a last round of testing on phpBB 3.3.15 and 3.3.20, and the limits of the uninstall on SQLite written down
 
 ## Next
 
-**The feature set is frozen as of 1.0.0-RC1.** Nothing from the list further down goes in before 1.0.0 is out, however tempting – a release candidate that keeps growing never becomes a release. What still goes in: anything that is broken. Each step went out as its own candidate, with a few days between them, so a mistake had room to show itself before the next change sat on top of it.
+**The beta is over.** The feature set was frozen with 1.0.0-RC1, the tidying up went out in three candidates – the import, the version markers, the queries – and 1.0.0 carries that same code with the documentation set right around it.
 
-The tidying up is done – the import in RC1, the version markers in RC2, the queries in RC3, and a handful of fixes found along the way. What is left before **1.0.0** is going through the documentation once more and a last round of testing. With 1.0.0 comes the end of the beta, and the moment to submit the arcade to the phpBB extension database.
+Two things follow, in this order and at their own pace. First the arcade runs in the field as a released version for a while, so that whatever only shows up on real boards has room to show up. Then it is submitted to the phpBB extension database, which is its own process with its own review and is in no hurry; anything found in the meantime goes out as 1.0.1 rather than being pushed in mid-review.
+
+New features start again after that, from the list below. Not before: the point of a freeze is that it holds past the release it was made for.
 
 ## 1.1 and later
 

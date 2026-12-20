@@ -1,6 +1,6 @@
 # Arcadewelten Arcade for phpBB 3.3
 
-**Release candidate – the feature set is settled and the tidying up is done; what is left before 1.0.0 is a last round of testing. Please test on a copy of your board first. Current version: see the [latest release](https://github.com/JohnyDoeLP/Arcadewelten-Arcade/releases/latest).**
+**Released – 1.0.0 ends the beta. As with any extension, try it on a copy of your board before it goes on the live one. Current version: see the [latest release](https://github.com/JohnyDoeLP/Arcadewelten-Arcade/releases/latest).**
 
 A self-hosted arcade for phpBB 3.3: game list with categories, highscores, tournaments, duels and a hall of fame.
 No external connections, no ads, no licence server, no play limits. Open source under the GPL-2.0.

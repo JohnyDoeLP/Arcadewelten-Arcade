@@ -4,7 +4,7 @@ This guide walks you through installation, game import and setup step by step.
 Time needed: about 15 minutes plus uploading your games.
 
 > **Before you start:** back up your database (ACP → Maintenance → Backup, or phpMyAdmin).
-> This is a release candidate – ideally test it on a copy of your board first.
+> As with any extension: ideally try it on a copy of your board first.
 
 ## 1. Check the requirements
 
