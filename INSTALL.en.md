@@ -9,7 +9,7 @@ Time needed: about 15 minutes plus uploading your games.
 ## 1. Check the requirements
 
 - phpBB **3.3.x** (ACP → index → “Board version”), tested up to **3.3.20**
-- PHP **8.2 or newer** (ACP → index → “PHP version”)
+- PHP **8.2 or newer** (ACP → index → “PHP version”), in live use on **8.5**
 - FTP access to your web space, for the extension itself. Games can also be uploaded as a ZIP in the ACP afterwards (step 4)
 - optional: the **Ultimate Points** extension (dmzx) if games should cost or earn points
 

@@ -9,7 +9,7 @@ Zeitbedarf: etwa 15 Minuten plus Hochladen deiner Spiele.
 ## 1. Voraussetzungen prüfen
 
 - phpBB **3.3.x** (ACP → Startseite → „Board-Version“), getestet bis **3.3.20**
-- PHP **8.2 oder neuer** (ACP → Startseite → „PHP-Version“)
+- PHP **8.2 oder neuer** (ACP → Startseite → „PHP-Version“), im Betrieb auf **8.5**
 - FTP-Zugang zu deinem Webspace, für die Erweiterung selbst. Spiele lassen sich danach auch als ZIP im ACP hochladen (Schritt 4)
 - optional: Erweiterung **Ultimate Points** (dmzx), wenn Spiele Punkte kosten bzw. bringen sollen
 
@@ -121,7 +121,7 @@ Ab Werk hängt die Spielhalle an die Datenschutzerklärung des Forums (`ucp.php?
 
 ## Update auf eine neue Version
 
-1. ACP → Erweiterungen verwalten → „Arcadewelten Arcade“ **deaktivieren** (nicht „Daten löschen“!).
+1. ACP → Erweiterungen verwalten → „Arcadewelten Arcade“ **deaktivieren** (nicht „Arbeitsdaten löschen“!).
 2. Den Ordner `ext/arcadewelten/` per FTP **löschen** und danach den neuen hochladen – nicht einfach drüberkopieren.
    Beim Überschreiben bleiben Dateien liegen, die es in der neuen Version nicht mehr gibt (vor allem im Template), und die können Fehler verursachen. Eigene Änderungen an Sprachdateien oder Templates vorher sichern.
 3. Erweiterung wieder **aktivieren** – neue Datenbank-Felder werden automatisch angelegt.
@@ -130,7 +130,7 @@ Ab Werk hängt die Spielhalle an die Datenschutzerklärung des Forums (`ucp.php?
 ## Umstieg von JV phpBB Arcade
 
 1. Datenbank sichern.
-2. „phpBB Arcade“ und danach „JVA Core“ im ACP deaktivieren und jeweils **Daten löschen** wählen.
+2. „phpBB Arcade“ und danach „JVA Core“ im ACP deaktivieren und jeweils **Arbeitsdaten löschen** wählen.
 3. Per FTP `ext/jv/` löschen. Im Ordner `arcade/` nur `games/` und `gamedata/` behalten.
 4. Diese Erweiterung installieren (Schritte 2–9).
 5. Optional: `contrib/root/arcade.php` in den Forum-Root kopieren (neben die `index.php`). Alte Links aus Beiträgen wie `arcade.php?mode=stats&u=2` führen dann zur Rekordseite des Mitglieds, andere alte Spielhallen-Links zur Spielhalle. Nur nötig, wenn noch viele alte Beiträge solche Links enthalten.
@@ -145,8 +145,8 @@ Dir fehlt eine Funktion oder du wünschst dir ein bestimmtes Spiel? Das gehört 
 
 ## Deinstallieren
 
-ACP → Erweiterungen verwalten → deaktivieren → **Daten löschen**. Danach `ext/arcadewelten/` und ggf. `newscore.php` und `arcade.php` im Root löschen. Deine Spiele im Ordner `arcade/` bleiben erhalten.
+ACP → Erweiterungen verwalten → deaktivieren → **Arbeitsdaten löschen**. Danach `ext/arcadewelten/` und ggf. `newscore.php` und `arcade.php` im Root löschen. Deine Spiele im Ordner `arcade/` bleiben erhalten.
 
-**Auf einem Forum mit SQLite: bitte nicht „Daten löschen“ wählen.** Der Vorgang bricht mit einem Syntaxfehler bei `2` ab, und zwar mittendrin – ein Teil der Migrationen ist dann zurückgerollt, der Rest nicht, und ein zweiter Versuch kommt nicht weiter. Das ist phpBB selbst: Beim Entfernen einer Spalte schneidet es die Anweisung am nächsten Komma ab, und eine `DECIMAL(20,2)`-Spalte trägt eines in ihrem Typ; betroffen ist jede Erweiterung mit einer solchen Spalte.
+**Auf einem Forum mit SQLite: bitte nicht „Arbeitsdaten löschen“ wählen.** Der Vorgang bricht mit einem Syntaxfehler bei `2` ab, und zwar mittendrin – ein Teil der Migrationen ist dann zurückgerollt, der Rest nicht, und ein zweiter Versuch kommt nicht weiter. Das ist phpBB selbst: Beim Entfernen einer Spalte schneidet es die Anweisung am nächsten Komma ab, und eine `DECIMAL(20,2)`-Spalte trägt eines in ihrem Typ; betroffen ist jede Erweiterung mit einer solchen Spalte.
 
 Stattdessen auf SQLite: **deaktivieren und den Ordner `ext/arcadewelten/` löschen.** Das Forum läuft danach normal weiter, die Spielhallen-Adresse antwortet einfach mit 404 (einmal den Cache leeren). Wer die Spuren ganz entfernen will, löscht von Hand die Tabellen `*_aw_arcade_*`, die Einstellungen `aw_arcade_%` und die Migrationszeilen der Erweiterung in `phpbb_migrations`. Foren auf MySQL/MariaDB trifft das alles nicht.

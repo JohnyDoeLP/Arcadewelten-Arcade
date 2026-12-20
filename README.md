@@ -67,7 +67,7 @@ Not supported: a Flash game whose game file calls the JV-Arcade server's own int
 ## Requirements
 
 - phpBB 3.3.x (tested up to 3.3.20)
-- PHP 8.2 or newer
+- PHP 8.2 or newer (in live use on 8.5)
 - Any database phpBB supports – every query is built by phpBB itself. Tested on MySQL/MariaDB and SQLite
 - Optional: Ultimate Points extension (dmzx)
 
