@@ -64,6 +64,7 @@ Ideas for after 1.0.0, in no particular order:
 - **Badges** beyond the medals, for things like 100 rounds played or a record in every game of a category
 - **Comments on the game page** instead of only the link to the forum topic (the topic stays, so nothing is lost for the forum)
 - **Games for two players** at the same game, which would need games that can do it – a big piece of work, listed here as a wish rather than a plan
+- **`.tar` archives in the ZIP upload** (asked for in the forum): other arcades hand a game out as `name.tar`, which the upload turns away today, so the game has to be repacked as a ZIP or carried over by FTP first. PHP reads tar and tar.gz by itself through `PharData`, with no library to add, so the work is in the unpacker, which takes a `ZipArchive` directly in three places and would need a thin layer offering both formats the same two things: list the entries, read an entry. The checks on file types, paths, counts and sizes stay as they are and apply to tar unchanged – which matters, because a tar can carry absolute paths and symlinks. Some hosts switch `phar` off, so the check for what a server can unpack has to answer per format
 
 What the arcade will not get: a page in front of the game, of the kind other arcades use to show their own advertising.
 
