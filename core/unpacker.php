@@ -22,8 +22,38 @@ class unpacker
 	const MAX_FILES = 2000;
 	const MAX_BYTES = 209715200;
 
-	/** Files that a game never needs and that change how the server behaves. */
-	const BLOCKED = ['php', 'php3', 'php4', 'php5', 'php7', 'php8', 'phps', 'phtml', 'phar', 'inc', 'cgi', 'pl', 'py', 'sh', 'htaccess', 'htpasswd', 'user.ini'];
+	/**
+	 * What a game is made of. Anything whose ending is not in here stays out.
+	 *
+	 * This is a list of what is allowed, not of what is forbidden, and that is
+	 * the point: a list of forbidden endings is only ever as good as its last
+	 * update, and the ones that make a server run a file differ from server to
+	 * server - .pht and .phtm on one, .shtml on the next. A game needs a known
+	 * and small set of things, so that set is what it gets.
+	 */
+	const ALLOWED = [
+		// the page and what drives it
+		'html', 'htm', 'js', 'mjs', 'css', 'json', 'xml', 'txt', 'map', 'wasm', 'webmanifest', 'manifest',
+		// Flash
+		'swf', 'flv',
+		// pictures
+		'png', 'jpg', 'jpeg', 'gif', 'webp', 'avif', 'bmp', 'svg', 'ico', 'cur',
+		// sound and film
+		'mp3', 'ogg', 'oga', 'opus', 'wav', 'm4a', 'aac', 'flac', 'mid', 'midi', 'mp4', 'webm', 'ogv', 'm4v',
+		// type faces
+		'woff', 'woff2', 'ttf', 'otf', 'eot',
+		// what game engines put beside their levels
+		'dat', 'bin', 'csv', 'atlas', 'fnt', 'plist', 'tmx', 'tsx', 'glsl', 'vert', 'frag', 'lua', 'lang', 'properties',
+	];
+
+	/**
+	 * Endings that must not appear anywhere in a name, not even in the middle.
+	 *
+	 * A server that is set up to run every file whose name holds ".php"
+	 * anywhere runs "picture.php.jpg" as well, and its ending alone looks
+	 * harmless. So every part of the name is held against this list.
+	 */
+	const NEVER = ['php', 'php3', 'php4', 'php5', 'php6', 'php7', 'php8', 'php9', 'phps', 'pht', 'phtm', 'phtml', 'phar', 'inc', 'shtml', 'shtm', 'shar', 'cgi', 'pl', 'py', 'rb', 'sh', 'bash', 'asp', 'aspx', 'jsp', 'jspx', 'cfm', 'htaccess', 'htpasswd', 'ini'];
 
 	protected $games;
 
@@ -143,6 +173,7 @@ class unpacker
 
 		$install = $dir . '.php';
 		$written = 0;
+		$unpacked = 0;
 		$gamedata = [];
 
 		foreach ($entries as $entry)
@@ -197,9 +228,30 @@ class unpacker
 				throw new \RuntimeException('ACP_AW_ARCADE_ZIP_WRITE');
 			}
 
-			$data = $zip->getFromName($entry['name']);
+			// The ceiling in entries() goes by the sizes the archive states about
+			// itself, and an archive can state them wrongly. So no more than one
+			// byte past the stated size is read, and what really comes out is
+			// counted as well: an archive that lies about itself stops here
+			// rather than filling the disk.
+			$data = $zip->getFromName($entry['name'], $entry['size'] + 1);
 
-			if ($data === false || @file_put_contents($path, $data) === false)
+			if ($data === false || strlen($data) > $entry['size'])
+			{
+				$zip->close();
+				$this->remove($target);
+				throw new \RuntimeException('ACP_AW_ARCADE_ZIP_BROKEN');
+			}
+
+			$unpacked += strlen($data);
+
+			if ($unpacked > self::MAX_BYTES)
+			{
+				$zip->close();
+				$this->remove($target);
+				throw new \RuntimeException('ACP_AW_ARCADE_ZIP_TOO_BIG');
+			}
+
+			if (@file_put_contents($path, $data) === false)
 			{
 				$zip->close();
 				$this->remove($target);
@@ -290,9 +342,11 @@ class unpacker
 				continue;
 			}
 
-			$data = $zip->getFromName($entry);
+			// Same ceiling as above: never read more out of the archive than the
+			// whole archive is allowed to be.
+			$data = $zip->getFromName($entry, self::MAX_BYTES + 1);
 
-			if ($data === false || @file_put_contents($path, $data) === false)
+			if ($data === false || strlen($data) > self::MAX_BYTES || @file_put_contents($path, $data) === false)
 			{
 				$this->skipped[] = $entry;
 				continue;
@@ -443,7 +497,12 @@ class unpacker
 	}
 
 	/**
-	 * May this file be written? Only the install file may be a PHP file.
+	 * May this file be written?
+	 *
+	 * Only the install file may be a PHP file, and it is the one the arcade
+	 * writes itself, under the name of the folder. Everything else has to end
+	 * in something a game is made of, and no part of its name may be one of
+	 * the endings a server might run.
 	 */
 	protected function allowed($rel, $install)
 	{
@@ -452,15 +511,37 @@ class unpacker
 			return false;
 		}
 
-		$ext = strtolower((string) pathinfo($rel, PATHINFO_EXTENSION));
-		$base = strtolower(basename($rel));
-
 		if ($rel === $install)
 		{
 			return true;
 		}
 
-		return !in_array($ext, self::BLOCKED, true) && !in_array($base, ['.htaccess', '.htpasswd', '.user.ini', 'web.config'], true);
+		$base = strtolower(basename($rel));
+
+		if (in_array($base, ['.htaccess', '.htpasswd', '.user.ini', 'web.config'], true))
+		{
+			return false;
+		}
+
+		// "picture.php.jpg" ends in jpg and still runs on a server that goes by
+		// any part of the name, so every part is looked at, the ending last.
+		$parts = explode('.', $base);
+		$ext = strtolower((string) array_pop($parts));
+
+		if (!in_array($ext, self::ALLOWED, true))
+		{
+			return false;
+		}
+
+		foreach ($parts as $part)
+		{
+			if (in_array(strtolower($part), self::NEVER, true))
+			{
+				return false;
+			}
+		}
+
+		return true;
 	}
 
 	/**

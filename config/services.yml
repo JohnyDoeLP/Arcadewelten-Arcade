@@ -328,6 +328,7 @@ services:
             - '@controller.helper'
             - '@config'
             - '@log'
+            - '@arcadewelten.arcade.access'
 
     arcadewelten.arcade.controller.main:
         class: arcadewelten\arcade\controller\main

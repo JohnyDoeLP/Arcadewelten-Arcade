@@ -36,7 +36,10 @@ class legacy
 	protected $config;
 	protected $log;
 
-	public function __construct(games $games, scores $scores, points $points, \phpbb\request\request_interface $request, \phpbb\user $user, \phpbb\auth\auth $auth, \phpbb\controller\helper $helper, \phpbb\config\config $config, \phpbb\log\log_interface $log)
+	/** @var access|null added later, so it comes last and may be missing */
+	protected $access;
+
+	public function __construct(games $games, scores $scores, points $points, \phpbb\request\request_interface $request, \phpbb\user $user, \phpbb\auth\auth $auth, \phpbb\controller\helper $helper, \phpbb\config\config $config, \phpbb\log\log_interface $log, ?access $access = null)
 	{
 		$this->config = $config;
 		$this->log = $log;
@@ -47,6 +50,7 @@ class legacy
 		$this->user = $user;
 		$this->auth = $auth;
 		$this->helper = $helper;
+		$this->access = $access;
 	}
 
 	/**
@@ -192,6 +196,16 @@ class legacy
 		}
 
 		$params = ['game_id' => (int) $game['game_id']];
+
+		// The right to play is asked for again here, not only when the game was
+		// opened. A round can last a while, and in that time a member can be
+		// moved out of a group or a category can be closed. The modern way of
+		// reporting a score has always asked again; this one now does too.
+		if ($play && $this->access && (!$this->access->can_use() || !$this->access->can_see_cat((int) $game['cat_id'])))
+		{
+			$this->scores->end_play($play['play_id']);
+			$play = false;
+		}
 
 		if (!$play)
 		{
