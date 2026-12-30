@@ -126,6 +126,17 @@ Ab Werk hängt die Spielhalle an die Datenschutzerklärung des Forums (`ucp.php?
    Beim Überschreiben bleiben Dateien liegen, die es in der neuen Version nicht mehr gibt (vor allem im Template), und die können Fehler verursachen. Eigene Änderungen an Sprachdateien oder Templates vorher sichern.
 3. Erweiterung wieder **aktivieren** – neue Datenbank-Felder werden automatisch angelegt.
 4. ACP → Allgemein → **Cache leeren**.
+5. **Eine Runde zur Probe.** Notiere dir vor dem Update bei einem Spiel, das schon läuft, den ersten Platz und dessen Punktzahl. Öffne dasselbe Spiel danach über die Spielhalle, spiel eine Runde zu Ende und lade die Seite neu.
+
+Der letzte Schritt kostet zwei Minuten und sagt dir im Zweifel schon, wo es klemmt:
+
+| Was du siehst | Wo es hakt |
+| :--- | :--- |
+| Das Spiel startet gar nicht | am Start – Spieldatei, Ruffle oder die Spielsitzung; mit der Bestenliste hat es nichts zu tun |
+| Es läuft, aber nach der Runde steht kein neuer Eintrag da | an der Punkteübernahme |
+| Der neue Eintrag ist da, der notierte erste Platz fehlt oder stimmt nicht | an der Anzeige oder den Daten, nicht an der Übernahme |
+
+Steht das in einer Fehlermeldung mit dabei, fängt die Suche nicht bei null an. Gerade nach einem Update lohnt es sich, weil dabei zwei Dinge gleichzeitig passieren, die unabhängig voneinander schiefgehen können: Die Datenbank wird angepasst, und der Browser hält womöglich noch alte Spieldateien.
 
 ## Umstieg von JV phpBB Arcade
 

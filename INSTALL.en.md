@@ -126,6 +126,17 @@ By default the arcade automatically appends a matching section to the board’s 
    Copying over leaves behind files that the new version no longer has, above all in the template, and those can cause errors. Save your own changes to language files or templates first.
 3. **Enable** the extension again – new database fields are created automatically.
 4. ACP → General → **Purge the cache**.
+5. **Play one round to check.** Before updating, note the first place and its score on a game that already works. Afterwards open that same game from the arcade, play a round to the end, and reload the page.
+
+That last step costs two minutes and, if anything is wrong, already tells you where:
+
+| What you see | Where it is stuck |
+| :--- | :--- |
+| The game does not start at all | at the start – the game file, Ruffle or the play session; nothing to do with the highscore list |
+| It runs, but no new entry appears after the round | at the reporting of the score |
+| The new entry is there, the noted first place is gone or wrong | at the display or the data, not at the reporting |
+
+Putting that in a bug report means the search does not start from nothing. It is worth doing after an update in particular, because two things happen at once there and either can go wrong on its own: the database is changed, and the browser may still be holding old game files.
 
 ## Switching from JV phpBB Arcade
 
