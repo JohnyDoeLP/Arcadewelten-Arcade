@@ -44,14 +44,6 @@ class unpacker
 		'woff', 'woff2', 'ttf', 'otf', 'eot',
 		// what game engines put beside their levels
 		'dat', 'bin', 'csv', 'atlas', 'fnt', 'plist', 'tmx', 'tsx', 'glsl', 'vert', 'frag', 'lua', 'lang', 'properties',
-		// what the engines pack their own build into: Unity, older Unity, Godot
-		'data', 'unityweb', 'mem', 'pck',
-		// models and textures, for a game that draws in three dimensions
-		'glb', 'gltf', 'ktx2', 'basis', 'hdr', 'drc', 'obj', 'mtl', 'fbx',
-		// the same files again, packed. They arrive, but a server that does not
-		// send the matching Content-Encoding will not serve them as the game
-		// expects - that part is the board's to set up.
-		'br', 'gz',
 		// what a game says about itself and its licence
 		'md',
 	];
