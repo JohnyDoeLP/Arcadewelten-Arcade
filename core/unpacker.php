@@ -44,7 +44,28 @@ class unpacker
 		'woff', 'woff2', 'ttf', 'otf', 'eot',
 		// what game engines put beside their levels
 		'dat', 'bin', 'csv', 'atlas', 'fnt', 'plist', 'tmx', 'tsx', 'glsl', 'vert', 'frag', 'lua', 'lang', 'properties',
+		// what the engines pack their own build into: Unity, older Unity, Godot
+		'data', 'unityweb', 'mem', 'pck',
+		// models and textures, for a game that draws in three dimensions
+		'glb', 'gltf', 'ktx2', 'basis', 'hdr', 'drc', 'obj', 'mtl', 'fbx',
+		// the same files again, packed. They arrive, but a server that does not
+		// send the matching Content-Encoding will not serve them as the game
+		// expects - that part is the board's to set up.
+		'br', 'gz',
+		// what a game says about itself and its licence
+		'md',
 	];
+
+	/**
+	 * Names that are kept although they carry no ending at all.
+	 *
+	 * Most freely licensed games put their terms in a file called LICENSE, with
+	 * no ending, and several of those licences ask for exactly this file to
+	 * travel with the game. The list above goes by endings and would drop it,
+	 * which is how "readme.txt" came to be kept while "README" was not - not a
+	 * decision anybody made. These names are held against the whole basename.
+	 */
+	const KEEP_BY_NAME = ['license', 'licence', 'copying', 'notice', 'authors', 'readme', 'changelog', 'credits'];
 
 	/**
 	 * Endings that must not appear anywhere in a name, not even in the middle.
@@ -521,6 +542,13 @@ class unpacker
 		if (in_array($base, ['.htaccess', '.htpasswd', '.user.ini', 'web.config'], true))
 		{
 			return false;
+		}
+
+		// A licence or a readme with no ending at all. Kept by its whole name,
+		// because there is no ending to go by.
+		if (strpos($base, '.') === false && in_array($base, self::KEEP_BY_NAME, true))
+		{
+			return true;
 		}
 
 		// "picture.php.jpg" ends in jpg and still runs on a server that goes by

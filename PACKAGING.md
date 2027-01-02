@@ -119,11 +119,18 @@ arcade puts it in place.
   unpacking, and the game is not installed if the only PHP file is one the
   arcade does not recognise. The same goes for anything else a server might
   run: the upload lets through what a game is made of – markup, scripts,
-  stylesheets, Flash, pictures, sound, film, type faces, and the files game
-  engines put beside their levels – and leaves the rest out, whatever it is
-  called. A file whose name holds a dangerous ending anywhere, such as
-  `picture.php.jpg`, is left out too. Everything that was left out is named
-  after the upload, so a game missing a file says which one.
+  stylesheets, Flash, pictures, sound, film, type faces, models and textures,
+  the build an engine packs its game into, and the files game engines put
+  beside their levels – and leaves the rest out, whatever it is called. A file
+  whose name holds a dangerous ending anywhere, such as `picture.php.jpg`, is
+  left out too. Everything that was left out is named after the upload, so a
+  game missing a file says which one.
+- **Keep the licence in, though.** A file called `LICENSE`, `COPYING`,
+  `README`, `AUTHORS`, `NOTICE`, `CREDITS` or `CHANGELOG` is kept, with or
+  without an ending, and so is any `.md` file. Several free licences ask for
+  their text and the names they credit to travel with the work, so leave those
+  files in the archive rather than tidying them away – they are what answers,
+  a year later, under what terms the game sits in the arcade.
 - **Addresses of other servers.** A game that fetches something from elsewhere
   shows every player a warning before it starts, naming the servers. Ad
   networks and tracking end up there. Copy what the game really needs into the
